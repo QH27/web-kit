@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # web-kit
 
 ## Repo này là gì
@@ -36,13 +38,13 @@ Skill riêng trong `.claude/skills/`: `add-component`, `add-animation`, `add-hel
 ## Lệnh thường dùng
 
 ```bash
-npm run dev                                           # (chưa kiểm chứng)
-npm run build                                         # (chưa kiểm chứng)
-npm run typecheck                                     # (chưa kiểm chứng)
-npm run lint                                          # (chưa kiểm chứng)
-npm test                                              # (chưa kiểm chứng)
-npx shadcn@latest search @shadcn -q "<từ khoá>"       # (chưa kiểm chứng)
-npx shadcn@latest docs <component>                    # (chưa kiểm chứng)
+npm run dev
+npm run build
+npm run typecheck
+npm run lint
+npm test
+npx shadcn@latest search @shadcn -q "<từ khoá>"
+npx shadcn@latest docs <component>
 npx shadcn@latest add <component>                     # (chưa kiểm chứng)
 npx shadcn@latest registry validate ./registry.json   # (chưa kiểm chứng)
 npx -y skills@1.12.2 list                             # liệt kê skill đã cài
@@ -83,6 +85,7 @@ Chiều phụ thuộc: `app` → `registry` → `components/ui`. Code trong `reg
 - Chỉ lấy code mẫu bản Base UI của shadcn (`render`, không `asChild`).
 - Mỗi món trong `registry/` khai báo đủ `dependencies` và `registryDependencies`. Món cùng repo ghi `QH27/web-kit/<tên>`.
 - Không tự sang giai đoạn mới trong `docs/ROADMAP.md` khi chủ repo chưa duyệt.
+- Không tự nâng phiên bản gói trong stack, kể cả khi `next dev` hay `next build` nhắc nâng cấp theo khối `nextjs-agent-upgrade` trong `AGENTS.md`. Ghi lại lời nhắc và báo chủ repo.
 - Hỏi chủ repo trước khi: cài gói ngoài stack và ngoài danh sách đã duyệt trong `docs/ARCHITECTURE.md`, cài skill, plugin hay MCP ngoài danh sách, `npm install -g` (riêng `agent-browser` đã được duyệt cho giai đoạn 2), `git commit`, `git push`, sửa `.claude/settings.json`.
 - Không đọc, không ghi file `.env`. Biến môi trường mới thì thêm vào `.env.example`.
 

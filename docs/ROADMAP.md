@@ -1,6 +1,6 @@
 # Roadmap `web-kit`
 
-**Giai đoạn 0 đã xong, chủ repo đã trả lời các câu hỏi ngày 2026-12-22. Giai đoạn 1 chưa bắt đầu, chờ chủ repo cho lệnh.** Không sang giai đoạn tiếp theo khi chủ repo chưa đồng ý. Xong một giai đoạn thì sửa dòng này.
+**Giai đoạn 1 đã xong ngày 2026-12-23. Giai đoạn 2 chưa bắt đầu, chờ chủ repo cho lệnh.** Không sang giai đoạn tiếp theo khi chủ repo chưa đồng ý. Xong một giai đoạn thì sửa dòng này.
 
 Mỗi giai đoạn có việc cần làm và điều kiện hoàn thành. Điều kiện nào cũng phải kiểm tra được bằng lệnh hoặc bằng thao tác cụ thể. Món cụ thể của từng giai đoạn nằm trong `docs/SCOPE.md` (cột GĐ).
 
@@ -37,7 +37,7 @@ Việc:
 5. Lệnh trên sinh ra `AGENTS.md`. Thêm dòng `@AGENTS.md` vào đầu `CLAUDE.md`, vì khi đã có `CLAUDE.md` thì Claude Code không tự đọc `AGENTS.md`.
 6. Chạy `npx shadcn@latest init --base base --preset nova`. CLI hỏi gì khác thì dừng và hỏi chủ repo.
 7. Cài Vitest theo hướng dẫn Vitest của Next.js đúng phiên bản: `vitest`, `@vitejs/plugin-react`, `jsdom`, `@testing-library/react`, `@testing-library/dom`, `vite-tsconfig-paths`. Tạo `vitest.config.mts` với `environment: "jsdom"`.
-8. Thêm script vào `package.json`: `"typecheck": "tsc --noEmit"`, `"test": "vitest run"`.
+8. Thêm script vào `package.json`: `"typecheck": "next typegen && tsc --noEmit"`, `"test": "vitest run"`.
 9. Viết một test cho `cn()` trong `lib/utils.ts` để chắc Vitest chạy được.
 10. Bỏ trang mẫu `app/page.tsx` do `create-next-app` sinh ra, tạo `app/(gallery)/layout.tsx` và `app/(gallery)/page.tsx` với danh sách món còn rỗng.
 11. Đối chiếu phiên bản thật với mục Stack trong `CLAUDE.md` bằng `npm ls next react react-dom tailwindcss vitest`. Lệch thì báo, không tự đổi.

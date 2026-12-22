@@ -22,7 +22,7 @@ lib/api/              API client phía server, theo docs/API_CONTRACT.md
 registry.json         file gốc, chỉ dùng include tới các registry con
 ```
 
-Chi tiết từng file đã biết trước. File do `create-next-app` và `shadcn init` sinh ra (`package.json`, `tsconfig.json`, `next.config.ts`, `eslint.config.mjs`, `postcss.config.mjs`, `public/`) không liệt kê lại.
+Chi tiết từng file đã biết trước. File do `create-next-app` và `shadcn init` sinh ra (`package.json`, `tsconfig.json`, `next.config.ts`, `eslint.config.mjs`, `public/`) không liệt kê lại. Tailwind chạy qua `@tailwindcss/turbopack` khai trong `next.config.ts` nên không có `postcss.config.mjs`.
 
 ```text
 app/
@@ -290,3 +290,7 @@ Kanban dùng dnd-kit cho cả logic lẫn chuyển động kéo, không trộn `
 | Chưa pin ref trong `registryDependencies` nội bộ | Chưa có bản phát hành | 2026-12-22 |
 | Rich text dùng Tiptap, kanban dùng dnd-kit, virtual list dùng TanStack Virtual v3, crop ảnh dùng react-easy-crop | Chủ repo duyệt đề xuất; cài khi tới món ở giai đoạn 5 | 2026-12-22 |
 | Kanban dùng dnd-kit cho cả kéo thả lẫn chuyển động, không dùng `motion` | Chủ repo duyệt ngoại lệ với bảng animation | 2026-12-22 |
+| create-next-app chạy thêm `--no-react-compiler --no-cache-components --no-agent-feedback` | React Compiler và Cache Components ngoài stack; agent feedback tắt để giữ riêng tư. Không ghi rõ thì `--yes` lấy lựa chọn đã lưu trên máy | 2026-12-22 |
+| Ghim `@vitejs/plugin-react` ở major 5 | Bản 6 kéo chuỗi peer cần Babel 8, gói `shadcn` dùng Babel 7 nên npm báo ERESOLVE. Gỡ ghim khi `npm install -D @vitejs/plugin-react@latest --dry-run` chạy qua | 2026-12-22 |
+| `typecheck` là `next typegen && tsc --noEmit` | Kiểu route như `LayoutProps` do Next sinh vào `.next/types`, không nằm trong git; thiếu `next typegen` thì clone mới báo lỗi. Chủ repo duyệt | 2026-12-23 |
+| Geist đặt biến `--font-sans` trong `app/layout.tsx` | Đúng tên biến mà `globals.css` của shadcn dùng. Tên gốc `--font-geist-sans` làm cả trang hiện bằng font mặc định của trình duyệt | 2026-12-23 |
