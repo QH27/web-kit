@@ -91,11 +91,11 @@ Phần đăng nhập được thử với một nest-kit giả viết theo `docs
 - DONE · Trang login · `app/(examples)/login/`. Ô trống báo lỗi dưới từng ô và đưa focus về ô đầu tiên; sai mật khẩu hiện thông báo trên đầu form; đúng thì về trang chủ kèm toast.
 - DONE · Trang gallery · 8 trang: `mode-toggle`, `error-state`, `app-sidebar`, `app-header`, `toast`, `skeleton`, `empty`, `breadcrumb`. Trạng thái không áp dụng thì trang ghi lý do.
 - DONE · 404 và trang lỗi · `app/not-found.tsx` (trả đúng status 404), `app/error.tsx` (nút "Thử lại" dựng lại được trang), `app/global-error.tsx`.
-- DONE · Cách CLI viết lại import · `add --dry-run --view` lấy `app-header` từ một server trên máy: import `@/registry/ui/mode-toggle` thành `@/components/mode-toggle`, CLI kéo theo `mode-toggle` và 10 file shadcn. Không ghi file nào. Cài thật thì xem "Xong khi 2".
+- DONE · Cách CLI viết lại import · `add --dry-run --view` lấy `app-header` từ một server trên máy: import `@/registry/ui/mode-toggle` thành `@/components/mode-toggle`, CLI kéo theo `mode-toggle` và 10 file shadcn. Lần cài thật ở "Xong khi 2" cho cùng kết quả.
 - DONE · Truy cập được · Quét bằng axe 11 URL ở chế độ sáng, tối và 375 px, thêm các trạng thái lỗi form, menu mở, toast, ngăn kéo. Phần của repo chỉ còn `landmark-unique` ở `/app-header`, vì trang thử đặt nhiều thanh trên cùng lúc. Phần đến từ shadcn nằm ở "Cần chủ repo quyết". Đã review bằng skill `web-design-guidelines`.
 - DONE · Reduced motion · Bật `prefers-reduced-motion`: toast, skeleton, menu, thanh bên còn 0,01 ms. Vòng quay vẫn quay vì nó báo đang tải.
 - DONE · Xong khi 1 · `npx shadcn@latest registry validate ./registry.json`: "Registry is valid", 6 file, 4 món.
-- BLOCKED · Xong khi 2 · Cài `QH27/web-kit/app-header` vào project trống. Cần chủ repo cho push, và cho dùng một thư mục tạm ngoài repo.
+- DONE · Xong khi 2 · Chủ repo đồng ý push và dùng thư mục tạm ngày 2026-12-24. Sau khi push `e8d3f1c`, trong một project trống (create-next-app 16.5.3, `shadcn init --base base --preset nova`), `npx shadcn@latest add QH27/web-kit/app-header` tạo 12 file: `app-header`, `mode-toggle` và 10 file shadcn, cài thêm `next-themes`. Import trỏ đúng `@/components/...`, không còn `@/registry`. Cài thêm `app-sidebar` và `error-state` rồi dùng cả bốn món trong một trang: `npm run build` exit 0. Mở bằng trình duyệt: đổi sáng/tối, đóng thanh bên, ngăn kéo ở 375 px đều chạy, console không có lỗi.
 - DONE · Xong khi 3 · `lib/api/refresh.test.ts` đủ 3 ca, chạy với HTTP server thật.
 - BLOCKED · Xong khi 4 · Đăng nhập với nest-kit thật. Cần nest-kit đang chạy và `NEST_API_URL` trong `.env` do chủ repo tạo. Với nest-kit giả: hai cookie có `HttpOnly; SameSite=lax` (thêm `Secure` ở `next start`); `document.cookie` rỗng; 37 response mỗi chế độ, không token nào nằm ngoài `Set-Cookie`.
 - BLOCKED · Xong khi 5 · Đếm refresh với nest-kit thật, lý do như trên. Với nest-kit giả: 7 request song song thì đúng 1 lần refresh; `wk_access` hết hạn rồi tải lại trang kèm 3 lời gọi API cũng đúng 1 lần.
@@ -110,9 +110,8 @@ Không có.
 
 ## Tiếp theo
 
-1. Commit và push, chờ chủ repo đồng ý.
-2. Xong khi 2: tạo project Next.js trống ở thư mục tạm, chạy `npx shadcn@latest add QH27/web-kit/app-header` rồi `npm run build`.
-3. Xong khi 4 và 5: chủ repo chạy nest-kit, chép `.env.example` thành `.env`, điền `NEST_API_URL`, chạy `npm run dev` và đăng nhập ở `/login`. Trong DevTools xem cờ của hai cookie. Sau đó xoá `wk_access`, chạy trong Console `await Promise.all([1, 2, 3].map(() => fetch("/api/auth/me")))` và đếm `POST /api/v1/auth/refresh` trong log của nest-kit. Dùng Console vì chưa trang nào gọi 3 request.
+1. Xong khi 4 và 5: chủ repo chạy nest-kit, chép `.env.example` thành `.env`, điền `NEST_API_URL`, chạy `npm run dev` và đăng nhập ở `/login`. Trong DevTools xem cờ của hai cookie. Sau đó xoá `wk_access`, chạy trong Console `await Promise.all([1, 2, 3].map(() => fetch("/api/auth/me")))` và đếm `POST /api/v1/auth/refresh` trong log của nest-kit. Dùng Console vì chưa trang nào gọi 3 request.
+2. Giai đoạn 3, chờ chủ repo cho lệnh.
 
 ## Lỗi đang điều tra
 

@@ -123,9 +123,7 @@ lib/api
 | `cn()` | `@/lib/utils` |
 | Món khác trong repo | `@/registry/<nhóm>/<file>`, ví dụ `@/registry/lib/money` |
 
-Docs registry của shadcn yêu cầu import giữa các món dùng đường dẫn `@/registry`. Khi cài, CLI viết lại import đó thành alias của project nhận: `@/registry/ui/mode-toggle` trong `app-header.tsx` thành `@/components/mode-toggle`, đúng chỗ CLI ghi file. Kiểm ngày 2026-12-24 với shadcn 4.24.1 bằng `add --dry-run --view`, lấy món từ một server trên máy.
-
-Chưa kiểm: cài thật từ `QH27/web-kit/<tên>` vào project trống (điều kiện hoàn thành của giai đoạn 2), và import tới món nhóm `lib`, `hooks`.
+Docs registry của shadcn yêu cầu import giữa các món dùng đường dẫn `@/registry`. Khi cài, CLI viết lại import đó thành alias của project nhận: `@/registry/ui/mode-toggle` trong `app-header.tsx` thành `@/components/mode-toggle`, đúng chỗ CLI ghi file. Đã kiểm ngày 2026-12-24 với shadcn 4.24.1: cài cả bốn món từ `QH27/web-kit/<tên>` vào một project trống, build và chạy được. Chưa kiểm import tới món nhóm `lib` và `hooks` vì chưa có món nào; kiểm khi làm món đầu tiên của hai nhóm đó.
 
 ## Registry
 
