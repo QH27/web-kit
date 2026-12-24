@@ -50,18 +50,18 @@ Thư viện cho rich text, kanban, virtual list và crop ảnh đã được ch�
 
 - [ ] Confirm dialog dạng promise · `registry/ui/confirm-dialog.tsx` · ghép lại · GĐ 3 · AlertDialog; `await confirm({ title })` trả `true` hoặc `false`
 - [ ] Button loading · `components/ui/button.tsx` · có sẵn · GĐ 3 · không tạo component mới: `Button` + `Spinner data-icon="inline-start"` + `disabled`, theo skill `shadcn`
-- [ ] Toast · `components/ui/toast.tsx` · có sẵn · GĐ 2 · toast của Base UI, gọi `toast.add()`; không cài sonner
-- [ ] Skeleton · `components/ui/skeleton.tsx` · có sẵn · GĐ 2 · không tự viết div `animate-pulse`
-- [ ] Trạng thái rỗng · `components/ui/empty.tsx` · có sẵn · GĐ 2 · Empty + EmptyHeader + EmptyTitle + EmptyDescription
-- [ ] Trạng thái lỗi · `registry/ui/error-state.tsx` · ghép lại · GĐ 2 · Empty hoặc Alert; nhận lỗi API, hiện `message`, rẽ nhánh theo `errorCode`, hiện `requestId`; nút "Thử lại" chỉ chạy khi người dùng bấm
+- [x] Toast · `components/ui/toast.tsx` · có sẵn · GĐ 2 · toast của Base UI, gọi `toast.add()`; không cài sonner
+- [x] Skeleton · `components/ui/skeleton.tsx` · có sẵn · GĐ 2 · không tự viết div `animate-pulse`
+- [x] Trạng thái rỗng · `components/ui/empty.tsx` · có sẵn · GĐ 2 · Empty + EmptyHeader + EmptyTitle + EmptyDescription
+- [x] Trạng thái lỗi · `registry/ui/error-state.tsx` · ghép lại · GĐ 2 · Empty hoặc Alert; nhận lỗi API, hiện `message`, rẽ nhánh theo `errorCode`, hiện `requestId`; nút "Thử lại" chỉ chạy khi người dùng bấm
 
 ## Layout
 
-- [ ] Sidebar · `registry/blocks/app-shell/app-sidebar.tsx` · ghép lại · GĐ 2 · Sidebar của shadcn; dùng luôn cho layout gallery
-- [ ] Header · `registry/blocks/app-shell/app-header.tsx` · ghép lại · GĐ 2 · SidebarTrigger + Breadcrumb + nút đổi sáng/tối
-- [ ] Breadcrumb · `components/ui/breadcrumb.tsx` · có sẵn · GĐ 2 · link dùng `render`, không dùng `asChild`
+- [x] Sidebar · `registry/blocks/app-shell/app-sidebar.tsx` · ghép lại · GĐ 2 · Sidebar của shadcn; dùng luôn cho layout gallery
+- [x] Header · `registry/blocks/app-shell/app-header.tsx` · ghép lại · GĐ 2 · SidebarTrigger + Breadcrumb + nút đổi sáng/tối
+- [x] Breadcrumb · `components/ui/breadcrumb.tsx` · có sẵn · GĐ 2 · link dùng `render`, không dùng `asChild`
 - [ ] Command palette · `registry/blocks/command-palette/command-palette.tsx` · ghép lại · GĐ 5 · Command trong Dialog, mở bằng Ctrl+K hoặc ⌘K
-- [ ] Dark mode · `registry/ui/mode-toggle.tsx` · ghép lại · GĐ 2 · theo hướng dẫn dark mode Next.js của shadcn, dùng `next-themes`
+- [x] Dark mode · `registry/ui/mode-toggle.tsx` · ghép lại · GĐ 2 · theo hướng dẫn dark mode Next.js của shadcn, dùng `next-themes`
 
 ## Animation
 
@@ -79,8 +79,8 @@ Công cụ cho từng món lấy theo bảng animation trong `docs/ARCHITECTURE.
 
 ## Logic
 
-- [ ] API client · `lib/api/server.ts` · tự viết · GĐ 2 · phía server, theo `docs/API_CONTRACT.md`; kèm `lib/api/errors.ts` và `lib/api/browser.ts`
-- [ ] Đăng nhập và refresh · `app/api/auth/` · tự viết · GĐ 2 · route handler + cookie `HttpOnly` + refresh một lần trong `proxy.ts`, theo `docs/ARCHITECTURE.md`
+- [x] API client · `lib/api/server.ts` · tự viết · GĐ 2 · phía server, theo `docs/API_CONTRACT.md`; kèm `lib/api/errors.ts` và `lib/api/browser.ts`
+- [x] Đăng nhập và refresh · `app/api/auth/` · tự viết · GĐ 2 · route handler + cookie `HttpOnly` + refresh một lần trong `proxy.ts`, theo `docs/ARCHITECTURE.md`
 - [ ] Optimistic update · `app/(examples)/crud/page.tsx` · có sẵn · GĐ 5 · dùng cơ chế optimistic của TanStack Query, trình bày trong trang mẫu CRUD; không tạo hook bọc
 - [ ] State trên URL · `registry/hooks/use-search-state.ts` · tự viết · GĐ 3 · `useSearchParams` + `router.replace`; parse bằng schema Zod vì URL là input
 - [ ] Phân quyền · `registry/lib/permissions.ts` · tự viết · GĐ 5 · chờ nest-kit chốt shape `user` và vai trò; client chỉ ẩn UI, chặn thật ở nest-kit (403 `forbidden`)
@@ -99,15 +99,15 @@ Công cụ cho từng món lấy theo bảng animation trong `docs/ARCHITECTURE.
 
 ## Trang mẫu
 
-- [ ] Login · `app/(examples)/login/page.tsx` · ghép lại · GĐ 2 · form RHF + Zod gọi `POST /api/auth/login`; hiện `fieldErrors` dưới từng ô
+- [x] Login · `app/(examples)/login/page.tsx` · ghép lại · GĐ 2 · form RHF + Zod gọi `POST /api/auth/login`; hiện `fieldErrors` dưới từng ô
 - [ ] Register · `app/(examples)/register/page.tsx` · ghép lại · GĐ 5 · gọi `POST /api/auth/register`
 - [ ] CRUD: list · `app/(examples)/crud/page.tsx` · ghép lại · GĐ 5 · DataTable; tài nguyên mẫu chờ nest-kit có endpoint
 - [ ] CRUD: detail · `app/(examples)/crud/[id]/page.tsx` · ghép lại · GĐ 5
 - [ ] CRUD: form · `app/(examples)/crud/[id]/edit/page.tsx` · ghép lại · GĐ 5 · dùng chung form với `app/(examples)/crud/new/page.tsx`
 - [ ] Dashboard · `app/(examples)/dashboard/page.tsx` · ghép lại · GĐ 5 · Stat card + Chart + DataTable
 - [ ] Profile · `app/(examples)/profile/page.tsx` · ghép lại · GĐ 5 · `GET /auth/me`; nút đăng xuất mọi thiết bị gọi `logout-all`
-- [ ] 404 · `app/not-found.tsx` · ghép lại · GĐ 2 · Empty
-- [ ] Error · `app/error.tsx` · ghép lại · GĐ 2 · dùng `registry/ui/error-state.tsx`; thêm `app/global-error.tsx` cho lỗi ở root layout
+- [x] 404 · `app/not-found.tsx` · ghép lại · GĐ 2 · Empty
+- [x] Error · `app/error.tsx` · ghép lại · GĐ 2 · dùng `registry/ui/error-state.tsx`; thêm `app/global-error.tsx` cho lỗi ở root layout
 
 ## Ngoài phạm vi
 

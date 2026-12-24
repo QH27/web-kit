@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "mode-toggle",
+      "type": "registry:component",
+      "title": "Mode Toggle",
+      "description": "Nút chọn giao diện sáng, tối hoặc theo hệ thống.",
+      "dependencies": ["lucide-react", "next-themes"],
+      "registryDependencies": ["button", "dropdown-menu"],
+      "files": [{ "path": "mode-toggle.tsx", "type": "registry:component" }],
+      "docs": "Bọc ứng dụng bằng ThemeProvider của next-themes và thêm suppressHydrationWarning vào thẻ html: https://ui.shadcn.com/docs/dark-mode/next"
+    },
+    {
+      "name": "error-state",
+      "type": "registry:component",
+      "title": "Error State",
+      "description": "Khối báo lỗi API: tiêu đề theo errorCode, message, requestId và nút Thử lại.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button", "empty", "spinner"],
+      "files": [{ "path": "error-state.tsx", "type": "registry:component" }]
+    }
+  ]
+}

@@ -45,8 +45,8 @@ npm run lint
 npm test
 npx shadcn@latest search @shadcn -q "<từ khoá>"
 npx shadcn@latest docs <component>
-npx shadcn@latest add <component>                     # (chưa kiểm chứng)
-npx shadcn@latest registry validate ./registry.json   # (chưa kiểm chứng)
+npx shadcn@latest add <component>
+npx shadcn@latest registry validate ./registry.json
 npx -y skills@1.12.2 list                             # liệt kê skill đã cài
 ```
 
@@ -57,6 +57,7 @@ app/(gallery)/      trang xem thử, mỗi món một trang: /<tên-món>
 app/(examples)/     trang mẫu: login, register, crud, dashboard, profile
 app/api/            route handler: đăng nhập và proxy tới nest-kit
 components/ui/      component gốc do shadcn CLI cài, hạn chế sửa
+hooks/              hook do shadcn CLI cài kèm component
 registry/ui/        component của mình
 registry/motion/    component animation
 registry/hooks/     hook

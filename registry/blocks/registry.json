@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "app-sidebar",
+      "type": "registry:block",
+      "title": "App Sidebar",
+      "description": "Thanh bên gồm các nhóm link, tự đánh dấu trang đang xem, thành ngăn kéo trên điện thoại.",
+      "dependencies": [],
+      "registryDependencies": ["sidebar"],
+      "files": [
+        { "path": "app-shell/app-sidebar.tsx", "type": "registry:block" }
+      ]
+    },
+    {
+      "name": "app-header",
+      "type": "registry:block",
+      "title": "App Header",
+      "description": "Thanh trên gồm nút đóng mở thanh bên, breadcrumb và nút đổi sáng tối.",
+      "dependencies": [],
+      "registryDependencies": [
+        "breadcrumb",
+        "separator",
+        "sidebar",
+        "QH27/web-kit/mode-toggle"
+      ],
+      "files": [
+        { "path": "app-shell/app-header.tsx", "type": "registry:block" }
+      ]
+    }
+  ]
+}

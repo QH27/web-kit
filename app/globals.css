@@ -128,3 +128,14 @@
     @apply font-sans;
   }
 }
+
+/* Component của shadcn không tự xử lý prefers-reduced-motion. Tắt chuyển động
+   của chúng ở đây, không sửa từng file trong components/ui. Vòng quay giữ
+   nguyên vì nó báo đang tải. */
+@media (prefers-reduced-motion: reduce) {
+  [data-slot]:not([data-slot="spinner"]) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

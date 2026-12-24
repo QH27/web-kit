@@ -12,6 +12,7 @@ app/
   (examples)/         trang mẫu: login, crud, dashboard, profile
   api/                route handler: đăng nhập và proxy tới nest-kit
 components/ui/        component gốc do shadcn CLI cài, hạn chế sửa
+hooks/                hook do shadcn CLI cài kèm component
 registry/
   ui/                 component của mình + registry.json
   motion/             component animation + registry.json
@@ -35,9 +36,14 @@ app/
   (gallery)/
     layout.tsx                  app shell: sidebar liệt kê các món
     page.tsx                    trang chủ gallery, URL "/"
+    gallery-items.ts            danh sách món, đọc từ registry/*/registry.json
+    gallery-page.tsx            khung chung của trang một món
+    gallery-header.tsx          "use client": breadcrumb theo trang đang xem
     <tên-món>/page.tsx          trang của một món, URL "/<tên-món>"
+    <tên-món>/demo.tsx          "use client": phần tương tác của trang đó, nếu cần
   (examples)/
     login/page.tsx
+    login/login-form.tsx        "use client": form đăng nhập
     register/page.tsx
     crud/page.tsx               list
     crud/new/page.tsx           form tạo
@@ -53,14 +59,17 @@ app/
     auth/me/route.ts            GET: trả user hiện tại
     v1/[...path]/route.ts       proxy: /api/v1/* của Next tới /api/v1/* của nest-kit, gắn Bearer
 components/ui/                  do shadcn CLI cài
+hooks/use-mobile.ts             do shadcn CLI cài kèm sidebar, đã viết lại (xem bảng quyết định)
 lib/
   utils.ts                      cn(), do shadcn init tạo
   api/
-    env.ts                      "server-only": đọc và validate NEST_API_URL
+    env.ts                      "server-only": validate NEST_API_URL, dựng URL của nest-kit
     server.ts                   "server-only": gọi nest-kit kèm Bearer, validate response bằng Zod
     session.ts                  "server-only": đọc, ghi, xoá cookie token
     refresh.ts                  "server-only": gộp các lần refresh thành một
     errors.ts                   ApiError và hàm parse body lỗi theo contract, dùng được ở cả hai phía
+    handler.ts                  "server-only": phần chung của route handler: đăng nhập, đăng xuất, kiểm Origin, chuyển response
+    auth-schemas.ts             schema Zod của form đăng nhập, đăng ký và của user, dùng được ở cả hai phía
     browser.ts                  fetch tới route handler /api/... của Next, dùng cho TanStack Query
 registry/
   ui/registry.json
@@ -69,11 +78,12 @@ registry/
   hooks/registry.json
   lib/registry.json
   blocks/registry.json
-  blocks/<tên-block>/...        mỗi block một thư mục
+  blocks/<tên-block>/...        mỗi block một thư mục; app-shell/ có app-sidebar và app-header
 proxy.ts                        Next.js 16 (tên cũ là middleware): làm mới token trước khi render
 registry.json
 components.json                 cấu hình shadcn, do shadcn init tạo
 .env.example                    liệt kê biến môi trường, không chứa giá trị thật
+vitest.setup.ts                 dọn DOM sau mỗi test
 ```
 
 ## Trách nhiệm từng thư mục
@@ -113,7 +123,9 @@ lib/api
 | `cn()` | `@/lib/utils` |
 | Món khác trong repo | `@/registry/<nhóm>/<file>`, ví dụ `@/registry/lib/money` |
 
-Docs registry của shadcn yêu cầu import giữa các món dùng đường dẫn `@/registry`. Docs không nói CLI viết lại import đó thành alias của project nhận (`@/lib`, `@/hooks`, `@/components`) ra sao. Giai đoạn 2 phải kiểm chứng bằng cách lấy một món có import nội bộ sang project trống, trước khi làm món thứ hai.
+Docs registry của shadcn yêu cầu import giữa các món dùng đường dẫn `@/registry`. Khi cài, CLI viết lại import đó thành alias của project nhận: `@/registry/ui/mode-toggle` trong `app-header.tsx` thành `@/components/mode-toggle`, đúng chỗ CLI ghi file. Kiểm ngày 2026-12-24 với shadcn 4.24.1 bằng `add --dry-run --view`, lấy món từ một server trên máy.
+
+Chưa kiểm: cài thật từ `QH27/web-kit/<tên>` vào project trống (điều kiện hoàn thành của giai đoạn 2), và import tới món nhóm `lib`, `hooks`.
 
 ## Registry
 
@@ -156,14 +168,17 @@ Trình duyệt chỉ gọi route handler của Next.js. Server Next.js giữ c�
 
 1. **Đăng nhập, đăng ký**: form gọi `POST /api/auth/login`. Route handler validate body bằng Zod, gọi nest-kit `POST /api/v1/auth/login`, đặt hai cookie, trả `user`. Lỗi từ nest-kit thì trả nguyên status và body lỗi theo contract.
 2. **Trình duyệt gọi API**: TanStack Query gọi `lib/api/browser.ts`, hàm này gọi `/api/v1/...` của Next. Route handler `app/api/v1/[...path]/route.ts` đọc `wk_access`, gọi nest-kit kèm `Authorization: Bearer`, trả nguyên status và body.
+   - Chỉ chuyển `Content-Type` của request. Cookie và `Authorization` của trình duyệt không đi tiếp. Response chỉ giữ `Content-Type` và `Retry-After`.
+   - `/api/v1/auth/*` trả 404 `not_found`, vì nest-kit trả token trong body của nhóm này. Đăng nhập chỉ đi qua `/api/auth/*`.
 3. **Server Component gọi API**: `lib/api/server.ts` đọc `wk_access` qua `cookies()` rồi gọi thẳng nest-kit.
-4. **Làm mới token**: `proxy.ts` chạy trước mọi request trang và `/api/v1/*` (trừ asset tĩnh và `/api/auth/login`, `/api/auth/register`).
+4. **Làm mới token**: `proxy.ts` chạy trước mọi request trang và `/api/*` (trừ asset tĩnh và `/api/auth/login`, `/api/auth/register`).
    - Có `wk_access`: cho đi tiếp.
    - Không có `wk_access` nhưng có `wk_refresh`: gọi `refreshOnce()` ở `lib/api/refresh.ts`. Thành công thì ghi cookie mới lên response, và ghi đè cookie trong request chuyển tiếp để route handler và Server Component phía sau thấy token mới ngay trong request này. Đọc docs `proxy` đúng phiên bản trước khi viết phần này.
-   - Refresh trả 401 bất kỳ (`refresh_token_invalid`, `refresh_token_expired`, `refresh_token_reused`): xoá cả hai cookie. Request trang thì chuyển về `/login`. Request `/api/v1/*` thì trả 401 kèm body lỗi.
+   - Refresh trả 401 bất kỳ (`refresh_token_invalid`, `refresh_token_expired`, `refresh_token_reused`): xoá cả hai cookie. Request trang thì chuyển về `/login`. Request `/api/*` thì trả 401 kèm body lỗi.
+   - Refresh hỏng vì lý do khác (nest-kit tắt, trả 500, trả sai contract): ném lỗi, cookie giữ nguyên. Lúc đó mọi trang trả 500, kể cả trang tĩnh, cho tới khi nest-kit chạy lại hoặc trình duyệt bỏ cookie. Chỉ gặp khi đã đăng nhập và `wk_access` đã hết hạn.
    - Không có cookie nào: cho đi tiếp. Trang cần đăng nhập tự chuyển về `/login` trong layout phía server.
-5. **Đăng xuất**: `POST /api/auth/logout` gọi nest-kit với `{ refreshToken }` rồi xoá cookie. nest-kit trả 401 nghĩa là phiên đã chết, vẫn xoá cookie. Lỗi khác thì xoá cookie và trả lỗi cho trình duyệt.
-6. **Trình duyệt nhận 401**: `lib/api/browser.ts` ném `ApiError`. Xử lý 401 ở một chỗ duy nhất là `QueryCache`/`MutationCache` trong `app/providers.tsx`: chuyển về `/login`.
+5. **Đăng xuất**: `POST /api/auth/logout` gọi nest-kit với `{ refreshToken }` rồi xoá cookie. nest-kit trả 401 nghĩa là phiên đã chết, vẫn xoá cookie. Lỗi khác, kể cả không gọi được nest-kit, thì xoá cookie và trả lỗi cho trình duyệt. Riêng khi `wk_access` cũng đã hết hạn thì `proxy.ts` báo lỗi trước (bước 4) nên cookie còn nguyên.
+6. **Trình duyệt nhận 401**: `lib/api/browser.ts` ném `ApiError`. Xử lý 401 ở một chỗ duy nhất là `QueryCache`/`MutationCache` trong `app/providers.tsx`: tải lại cả trang tới `/login`. Trừ `invalid_credentials`: đó là gõ sai mật khẩu, form login tự hiện lỗi.
 
 Vì sao làm mới trong `proxy.ts`: Server Component không ghi được cookie, chỉ route handler và Server Function ghi được. Token phải được làm mới trước khi render.
 
@@ -187,8 +202,8 @@ Giới hạn: map chỉ sống trong một tiến trình Node. Đúng với `nex
 
 ### Bảo vệ thêm
 
-- Route handler đổi dữ liệu (`POST`, `PATCH`, `DELETE`) kiểm tra header `Origin` trùng host. Sai thì trả 403 `forbidden`.
-- `NEST_API_URL` chỉ có ở server, không có tiền tố `NEXT_PUBLIC_`. `lib/api/env.ts` validate bằng Zod lúc import, thiếu thì ném lỗi.
+- Route handler đổi dữ liệu (`POST`, `PATCH`, `DELETE`) kiểm tra header `Origin` trùng host. Sai hoặc thiếu thì trả 403 `forbidden`.
+- `NEST_API_URL` chỉ có ở server, không có tiền tố `NEXT_PUBLIC_`. `lib/api/env.ts` validate bằng Zod mỗi lần gọi nest-kit, thiếu thì ném lỗi. Không validate lúc import, lý do ở bảng quyết định.
 - Body lỗi từ nest-kit không khớp contract thì ném lỗi "phản hồi không đúng contract". Không tự dựng `errorCode`.
 
 ## Dữ liệu server
@@ -243,6 +258,7 @@ Quy tắc:
 
   Nguồn là `registry/motion/motion-tokens.ts`. CSS dùng biến cùng giá trị `--motion-fast`, `--motion-base`, `--motion-slow`, `--motion-ease-out`, `--motion-ease-in-out` trong `app/globals.css`. Món `motion-tokens` trong registry mang cả hai. Sửa một nơi thì sửa nơi kia trong cùng thay đổi.
 - `prefers-reduced-motion`:
+  - Component trong `components/ui`: shadcn không tự xử lý. Một quy tắc chung ở cuối `app/globals.css` tắt chuyển động của mọi `[data-slot]`, trừ `Spinner`. Component mới không phải làm gì thêm.
   - CSS: dùng biến thể `motion-safe:` và `motion-reduce:` của Tailwind, hoặc `@media (prefers-reduced-motion: reduce)`.
   - `motion`: `<MotionConfig reducedMotion="user">` ở `app/providers.tsx`. Chế độ này tắt animation `transform` và layout, vẫn giữ `opacity`. Món cần hành vi khác thì dùng `useReducedMotion()`.
   - `<ViewTransition>`: thêm đoạn CSS reduced motion trong `references/css-recipes.md` của skill `vercel-react-view-transitions` vào `app/globals.css`.
@@ -273,7 +289,7 @@ Kanban dùng dnd-kit cho cả logic lẫn chuyển động kéo, không trộn `
 | Chiều phụ thuộc `app` → `registry` → `components/ui` | Project khác lấy được riêng từng món | 2026-12-22 |
 | Phát hành qua GitHub registry, không `shadcn build` | Docs shadcn: repo GitHub có `registry.json` ở gốc là source registry | 2026-12-22 |
 | Repo `QH27/web-kit`, public, nhánh `main` | Chủ repo tạo; public để project khác lấy món không cần đăng nhập GitHub | 2026-12-22 |
-| Import giữa các món dùng `@/registry/...` | Docs registry của shadcn yêu cầu; cách CLI viết lại import kiểm chứng ở giai đoạn 2 | 2026-12-22 |
+| Import giữa các món dùng `@/registry/...` | Docs registry của shadcn yêu cầu; CLI viết lại thành alias của project nhận | 2026-12-22 |
 | `registryDependencies` nội bộ ghi `QH27/web-kit/<tên>` | Tên trần luôn là món chính thức của shadcn | 2026-12-22 |
 | Kiểu item: `registry:component`, `registry:hook`, `registry:lib`, `registry:block` | `components/ui` của project nhận chỉ chứa component gốc shadcn | 2026-12-22 |
 | Token chỉ ở server, trong cookie `HttpOnly` | `docs/API_CONTRACT.md` | 2026-12-22 |
@@ -294,3 +310,11 @@ Kanban dùng dnd-kit cho cả logic lẫn chuyển động kéo, không trộn `
 | Ghim `@vitejs/plugin-react` ở major 5 | Bản 6 kéo chuỗi peer cần Babel 8, gói `shadcn` dùng Babel 7 nên npm báo ERESOLVE. Gỡ ghim khi `npm install -D @vitejs/plugin-react@latest --dry-run` chạy qua | 2026-12-22 |
 | `typecheck` là `next typegen && tsc --noEmit` | Kiểu route như `LayoutProps` do Next sinh vào `.next/types`, không nằm trong git; thiếu `next typegen` thì clone mới báo lỗi. Chủ repo duyệt | 2026-12-23 |
 | Geist đặt biến `--font-sans` trong `app/layout.tsx` | Đúng tên biến mà `globals.css` của shadcn dùng. Tên gốc `--font-geist-sans` làm cả trang hiện bằng font mặc định của trình duyệt | 2026-12-23 |
+| Viết lại `hooks/use-mobile.ts` bằng `useSyncExternalStore` | Bản gốc của shadcn vi phạm luật lint `react-hooks/set-state-in-effect`. `shadcn add` món nào cần `sidebar` sẽ hỏi ghi đè file này: chọn không | 2026-12-24 |
+| Validate `NEST_API_URL` khi gọi nest-kit, không phải lúc import | `proxy.ts` chạy ở mọi request và `next build` nạp mọi route handler. Validate lúc import thì thiếu biến là cả gallery và bản build cùng hỏng | 2026-12-24 |
+| Chặn `/api/v1/auth/*` | nest-kit trả token trong body của nhóm này, để lọt thì token tới trình duyệt | 2026-12-24 |
+| 401 thì tải lại cả trang tới `/login`; đăng nhập xong thì xoá cache của TanStack Query | Dữ liệu của phiên cũ không được ở lại trong bộ nhớ | 2026-12-24 |
+| Nút đang chờ dùng `disabled` kèm `focusableWhenDisabled` của Base UI | Chỉ `disabled` thì focus rơi về `<body>`, người dùng bàn phím mất chỗ đang đứng | 2026-12-24 |
+| `app-header` ẩn các mục cha khi màn hình hẹp hơn 768 px | Chỉ đủ chỗ cho tên trang đang xem | 2026-12-24 |
+| Không nhớ trạng thái đóng của thanh bên sau khi tải lại trang | Muốn nhớ thì layout phải đọc cookie ở server, mọi trang gallery sẽ không còn là trang tĩnh | 2026-12-24 |
+| `app/global-error.tsx` dùng font của máy và luôn sáng | Font và theme do root layout đặt, mà trang này chỉ hiện khi root layout đã hỏng | 2026-12-24 |

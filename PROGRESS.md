@@ -66,3 +66,88 @@ Không có.
 - `vite-tsconfig-paths`: Vite 8 tự đọc được `paths` của tsconfig nên có thể bỏ gói này. Giữ vì hướng dẫn Vitest của Next 16.5.3 vẫn dùng và test chạy đúng.
 - Geist chỉ preload subset `latin`. Chữ như ạ, ế, ộ nằm ở subset `vietnamese`, vẫn hiện đúng nhưng chỉ tải khi cần. Muốn preload thì thêm vào `subsets` trong `app/layout.tsx`.
 - `README.md` và 5 file `public/*.svg` là mẫu của create-next-app.
+
+# Tiến độ giai đoạn 2
+
+Chủ repo cho lệnh bắt đầu ngày 2026-12-24. Cách ghi như giai đoạn 1.
+
+Phần đăng nhập được thử với một nest-kit giả viết theo `docs/API_CONTRACT.md`: server nhỏ trên máy, nằm ngoài repo, ghi lại mọi request nó nhận. Kịch bản đăng nhập chạy trên cả `next dev` và `next start`.
+
+## Đã xong
+
+- DONE · Cài công cụ · `npm i -g agent-browser@latest`: bản 0.45.1 (tối thiểu 0.31.1). npm không chạy script `postinstall` của gói này vì máy chưa cho phép; `agent-browser --version` vẫn chạy.
+- DONE · Cài gói · `npm install zod@4 @tanstack/react-query@5 react-hook-form@7 @hookform/resolvers next-themes`: exit 0, 0 lỗ hổng. zod 4.6.7, @tanstack/react-query 5.108.9, react-hook-form 7.94.0, @hookform/resolvers 7.0.27, next-themes 0.4.6. Vẫn 3 cảnh báo peer của ESLint 10 như giai đoạn 1.
+- DONE · Component shadcn · `npx shadcn@latest add sidebar breadcrumb dropdown-menu toast empty skeleton spinner field input card alert`: 17 file mới, không ghi đè file nào, không thêm gói. Sau đó thêm `item` cho trang chủ gallery. Không sửa file nào trong `components/ui`. CLI tạo thêm `hooks/use-mobile.ts` ở gốc (Sidebar cần); file này đã viết lại vì bản gốc vi phạm luật lint `react-hooks/set-state-in-effect`.
+- DONE · Theme sáng/tối · `app/providers.tsx`, `registry/ui/mode-toggle.tsx`, theo hướng dẫn dark mode Next.js của shadcn.
+- DONE · Registry · `registry.json` ở gốc, 5 registry con, 4 món: `mode-toggle`, `error-state`, `app-sidebar`, `app-header`.
+- DONE · Layout gallery · `registry/blocks/app-shell/`. Thanh bên và trang chủ đọc danh sách món từ `registry/*/registry.json`.
+- DONE · API client · `lib/api/*`, `.env.example`. Thiếu `NEST_API_URL` thì gallery, `/login` và `npm run build` vẫn chạy; gọi API thì trả 500 và log ghi rõ tên biến.
+- DONE · Đăng nhập và refresh · `app/api/auth/*`, `app/api/v1/[...path]`, `proxy.ts`. Kết quả với nest-kit giả nằm ở "Xong khi 4" và "Xong khi 5". Ngoài ra:
+  - 14 cách viết `/api/v1/auth/...` (chữ hoa, mã hoá, `..`, `//`) không chạm tới nhóm đăng nhập của nest-kit.
+  - Request đổi dữ liệu có `Origin` khác hoặc thiếu `Origin`: 403.
+  - Refresh hỏng: trang chuyển về `/login`, API trả 401, cả hai cookie bị xoá.
+  - Đăng xuất: cookie luôn bị xoá khi nest-kit trả 204, 401, 500 hoặc không chạy.
+  - Cố ý làm hỏng 9 chỗ trong code (bỏ gộp refresh, để token lọt vào body, bỏ `HttpOnly`, bỏ kiểm `Origin`...): test bắt được cả 9. Đã trả code về như cũ.
+- DONE · Trang login · `app/(examples)/login/`. Ô trống báo lỗi dưới từng ô và đưa focus về ô đầu tiên; sai mật khẩu hiện thông báo trên đầu form; đúng thì về trang chủ kèm toast.
+- DONE · Trang gallery · 8 trang: `mode-toggle`, `error-state`, `app-sidebar`, `app-header`, `toast`, `skeleton`, `empty`, `breadcrumb`. Trạng thái không áp dụng thì trang ghi lý do.
+- DONE · 404 và trang lỗi · `app/not-found.tsx` (trả đúng status 404), `app/error.tsx` (nút "Thử lại" dựng lại được trang), `app/global-error.tsx`.
+- DONE · Cách CLI viết lại import · `add --dry-run --view` lấy `app-header` từ một server trên máy: import `@/registry/ui/mode-toggle` thành `@/components/mode-toggle`, CLI kéo theo `mode-toggle` và 10 file shadcn. Không ghi file nào. Cài thật thì xem "Xong khi 2".
+- DONE · Truy cập được · Quét bằng axe 11 URL ở chế độ sáng, tối và 375 px, thêm các trạng thái lỗi form, menu mở, toast, ngăn kéo. Phần của repo chỉ còn `landmark-unique` ở `/app-header`, vì trang thử đặt nhiều thanh trên cùng lúc. Phần đến từ shadcn nằm ở "Cần chủ repo quyết". Đã review bằng skill `web-design-guidelines`.
+- DONE · Reduced motion · Bật `prefers-reduced-motion`: toast, skeleton, menu, thanh bên còn 0,01 ms. Vòng quay vẫn quay vì nó báo đang tải.
+- DONE · Xong khi 1 · `npx shadcn@latest registry validate ./registry.json`: "Registry is valid", 6 file, 4 món.
+- BLOCKED · Xong khi 2 · Cài `QH27/web-kit/app-header` vào project trống. Cần chủ repo cho push, và cho dùng một thư mục tạm ngoài repo.
+- DONE · Xong khi 3 · `lib/api/refresh.test.ts` đủ 3 ca, chạy với HTTP server thật.
+- BLOCKED · Xong khi 4 · Đăng nhập với nest-kit thật. Cần nest-kit đang chạy và `NEST_API_URL` trong `.env` do chủ repo tạo. Với nest-kit giả: hai cookie có `HttpOnly; SameSite=lax` (thêm `Secure` ở `next start`); `document.cookie` rỗng; 37 response mỗi chế độ, không token nào nằm ngoài `Set-Cookie`.
+- BLOCKED · Xong khi 5 · Đếm refresh với nest-kit thật, lý do như trên. Với nest-kit giả: 7 request song song thì đúng 1 lần refresh; `wk_access` hết hạn rồi tải lại trang kèm 3 lời gọi API cũng đúng 1 lần.
+- DONE · Xong khi 6 · `next start`, 8 lần tải trang (lưu tối trên máy sáng, lưu sáng trên máy tối, theo hệ thống): khoảng 210 khung hình mỗi lần, không khung nào sai màu. Ở 375 px thanh bên thành ngăn kéo, đóng khi chọn một mục, Esc đóng và trả focus về nút mở; không trang nào cuộn ngang.
+- DONE · Xong khi 7 · Tick đủ 13 dòng GĐ 2 trong `docs/SCOPE.md`.
+- DONE · Lệnh kiểm tra · Chạy sau lần sửa code cuối: `npm run typecheck`, `npm run lint`, `npm test` (9 file, 57 test) và `npm run build` đều exit 0. Bản build này không cần `NEST_API_URL`.
+- DONE · Tài liệu · `docs/ARCHITECTURE.md` (cây thư mục, luồng đăng nhập, reduced motion, 8 quyết định mới), `docs/ROADMAP.md`, `docs/SCOPE.md`, `CLAUDE.md`.
+
+## Đang làm
+
+Không có.
+
+## Tiếp theo
+
+1. Commit và push, chờ chủ repo đồng ý.
+2. Xong khi 2: tạo project Next.js trống ở thư mục tạm, chạy `npx shadcn@latest add QH27/web-kit/app-header` rồi `npm run build`.
+3. Xong khi 4 và 5: chủ repo chạy nest-kit, chép `.env.example` thành `.env`, điền `NEST_API_URL`, chạy `npm run dev` và đăng nhập ở `/login`. Trong DevTools xem cờ của hai cookie. Sau đó xoá `wk_access`, chạy trong Console `await Promise.all([1, 2, 3].map(() => fetch("/api/auth/me")))` và đếm `POST /api/v1/auth/refresh` trong log của nest-kit. Dùng Console vì chưa trang nào gọi 3 request.
+
+## Lỗi đang điều tra
+
+Không có.
+
+## Cần chủ repo quyết
+
+1. **nest-kit tắt sau khi đã đăng nhập.** Khi `wk_access` hết hạn, mọi trang trả 500, kể cả trang gallery tĩnh, cho tới khi nest-kit chạy lại. Đang giữ vậy để không che lỗi. Đề xuất: ghi log rồi cho trang đi tiếp, trang nào cần API thì tự hiện lỗi.
+2. **Màu đỏ ở chế độ sáng hơi nhạt.** Token `--destructive` của shadcn cho tương phản 4,0:1 ở nút đỏ và 4,49:1 ở dòng mô tả của `Alert`; WCAG AA cần 4,5:1. Đề xuất: đổi thành `oklch(0.55 0.22 27.325)` trong `app/globals.css`, tính ra từ 4,57:1 trở lên.
+3. **`user` có những field nào.** Contract v1 chưa định nghĩa nên code nhận mọi object. Chốt ở nest-kit.
+
+## Lỗi đã sửa
+
+- Thiếu `NEST_API_URL` làm hỏng gallery và bản build:
+  - **Phát hiện**: `GET /mode-toggle` trong `next dev` trả 500, `npm run build` exit 1. Mong đợi: hai việc này không cần nest-kit.
+  - **Bằng chứng**: build dừng ở "Failed to collect page data for /api/auth/login" kèm lỗi Zod của `NEST_API_URL`.
+  - **Nguyên nhân gốc**: `lib/api/env.ts` validate lúc import, đúng như `docs/ARCHITECTURE.md` khi đó. `proxy.ts` import file này ở mọi request, còn `next build` nạp mọi route handler.
+  - **Cách sửa**: validate trong `nestUrl()`, lúc cần gọi nest-kit. Sửa câu tương ứng trong `docs/ARCHITECTURE.md`.
+  - **Kiểm chứng**: không có biến, build exit 0, `/`, `/mode-toggle`, `/login` trả 200.
+- Bấm nút bằng bàn phím thì mất focus:
+  - **Phát hiện**: bấm "Thử lại" bằng Enter, focus rơi về `<body>` khi nút bị khoá. Mong đợi: focus ở lại nút.
+  - **Bằng chứng**: `document.activeElement` đo trong trình duyệt lúc đang chờ.
+  - **Nguyên nhân gốc**: trình duyệt bỏ focus khỏi phần tử có thuộc tính `disabled`.
+  - **Cách sửa**: `focusableWhenDisabled` của Base UI ở `registry/ui/error-state.tsx`, `login-form.tsx` và trang skeleton.
+  - **Kiểm chứng**: đo lại ở `/error-state` và `/skeleton`, focus ở nguyên nút cả trong lúc chờ lẫn khi xong.
+- Đăng xuất lúc nest-kit tắt thì phiên còn nguyên trong trình duyệt:
+  - **Phát hiện**: `POST /api/auth/logout` trả 500, không có `Set-Cookie`. Mong đợi theo `docs/ARCHITECTURE.md`: vẫn xoá cookie rồi trả lỗi.
+  - **Bằng chứng**: `next start` với `NEST_API_URL` trỏ tới cổng không ai nghe, log ghi `ECONNREFUSED`. Test mới trong `lib/api/handler.test.ts` đỏ.
+  - **Nguyên nhân gốc**: `signOut` trong `lib/api/handler.ts` để lỗi của `fetch` ném tiếp. Next chỉ gửi cookie kèm response mà handler trả về.
+  - **Cách sửa**: bắt lỗi của lời gọi thu hồi, ghi log, trả `internal_error` kèm lệnh xoá cookie.
+  - **Kiểm chứng**: chạy lại, `logout` và `logout-all` đều xoá hai cookie. Test xanh, kịch bản đăng nhập đạt hết.
+- Lỗi nhỏ, sửa ngay khi thấy: `global-error.tsx` hiện bằng Times New Roman (biến font nằm ở root layout); `app/error.tsx` ghi log hai lần (Next.js đã tự ghi); tên ứng dụng ở thanh bên nằm ngoài landmark; hai `<main>` lồng nhau ở `/app-sidebar`; `aria-describedby` ở `/login` trỏ tới id chưa có; lệnh cài phải cuộn ngang ở 375 px; đường dẫn dài đẩy mất tên trang ở `app-header` trên điện thoại.
+
+## Ghi lại, hiện giữ nguyên
+
+- `components/ui` còn vài chữ tiếng Anh chỉ trình đọc màn hình đọc: "Close toast", "Close", "Toggle Sidebar", "More". Sửa thì phải sửa file gốc của shadcn.
+- `app-header` với đường dẫn 5 tầng trong khung rộng 414 px vẫn đẩy mất tên trang đang xem. App có đường dẫn sâu thì rút gọn trước khi truyền vào.
+- URL mã hoá sai như `/api/v1/%zz` trả 400 ở `next dev` và 500 ở `next start`. Lỗi đến từ Next.js, trước khi tới code của repo.

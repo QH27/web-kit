@@ -1,0 +1,12 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "web-kit",
+  "homepage": "https://github.com/QH27/web-kit",
+  "include": [
+    "registry/ui/registry.json",
+    "registry/motion/registry.json",
+    "registry/hooks/registry.json",
+    "registry/lib/registry.json",
+    "registry/blocks/registry.json"
+  ]
+}
