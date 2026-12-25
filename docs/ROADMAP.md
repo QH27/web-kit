@@ -1,6 +1,6 @@
 # Roadmap `web-kit`
 
-**Giai đoạn 1 đã xong ngày 2026-12-23. Giai đoạn 2: code xong ngày 2026-12-24, còn 2 điều kiện phải chạy với nest-kit thật, xem `PROGRESS.md`. Giai đoạn 3 chưa bắt đầu.** Không sang giai đoạn tiếp theo khi chủ repo chưa đồng ý. Xong một giai đoạn thì sửa dòng này.
+**Giai đoạn 1 đã xong ngày 2026-12-23. Giai đoạn 2: code xong ngày 2026-12-24, các quyết định mở đã chốt ngày 2026-12-25 (còn 2 bước xác nhận với nest-kit thật khi backend sẵn sàng, xem `PROGRESS.md`). Giai đoạn 3 đang thực hiện (chủ repo đã duyệt kế hoạch milestone ngày 2026-12-25).** Không sang giai đoạn tiếp theo khi chủ repo chưa đồng ý. Xong một giai đoạn thì sửa dòng này.
 
 Mỗi giai đoạn có việc cần làm và điều kiện hoàn thành. Điều kiện nào cũng phải kiểm tra được bằng lệnh hoặc bằng thao tác cụ thể. Món cụ thể của từng giai đoạn nằm trong `docs/SCOPE.md` (cột GĐ).
 

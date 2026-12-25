@@ -150,3 +150,19 @@ Không có.
 - `components/ui` còn vài chữ tiếng Anh chỉ trình đọc màn hình đọc: "Close toast", "Close", "Toggle Sidebar", "More". Sửa thì phải sửa file gốc của shadcn.
 - `app-header` với đường dẫn 5 tầng trong khung rộng 414 px vẫn đẩy mất tên trang đang xem. App có đường dẫn sâu thì rút gọn trước khi truyền vào.
 - URL mã hoá sai như `/api/v1/%zz` trả 400 ở `next dev` và 500 ở `next start`. Lỗi đến từ Next.js, trước khi tới code của repo.
+
+# Tiến độ giai đoạn 3 (Milestone 0 & Milestone 1)
+
+Chủ repo đã duyệt kế hoạch milestone ([docs/MILESTONES.md](docs/MILESTONES.md)) và thiết lập lịch chạy tự động trên nhánh `feat/milestones` ngày 2026-12-25.
+
+## Đã xong
+
+- DONE · Cài skill · Cài bộ `ponytail` (7 skill), `ui-ux-pro-max` + `design-system`, `graphify` (`skills/graphify` + CLI `graphify` v0.9.133), `superpowers` (15 skill), `find-skills`, `frontend-design`, `skill-creator` cho cả `.claude/skills/` và `.agents/skills/` (39 skill đồng bộ 1:1), thêm `.claude/**` và `.agents/**` vào `eslint.config.mjs`, cập nhật `docs/SKILLS.md`.
+- DONE · M0 · Chỉnh `--destructive` light mode thành `oklch(0.55 0.22 27.325)` (WCAG AA ≥ 4,5:1); `proxy.ts` ghi log và cho request trang đi tiếp khi refresh lỗi không phải 401 (API vẫn ném lỗi); thêm `/graphify-out/` vào `.gitignore` và `.graphifyignore`; bổ sung Theme Presets & Xem/Copy code gallery vào `docs/SCOPE.md` (GĐ 5).
+- DONE · M1 · Hoàn thành 6 helper & hook lõi theo TDD: `registry/lib/money.ts`, `registry/lib/phone-vn.ts`, `registry/lib/date-range.ts`, `registry/lib/csv.ts`, `registry/hooks/use-debounced-value.ts`, `registry/hooks/use-search-state.ts`, khai báo `registry/lib/registry.json` & `registry/hooks/registry.json`, kèm 6 trang gallery.
+- DONE · M1 Gate (2026-12-25) · `npm test` (15 file, 96 test pass), `npm run typecheck` (exit 0), `npm run lint` (exit 0), `npm run build` (24/24 static routes, exit 0), `npx shadcn@latest registry validate ./registry.json` (6 file, 10 món hợp lệ), `graphify extract . --code-only` (589 nodes, 1374 edges).
+
+## Tiếp theo
+
+- **Milestone 2 (GĐ 3B):** 8 món Input & Phản hồi (`password-input`, `currency-input`, `phone-input-vn`, `tag-input`, `async-combobox`, `date-range-picker`, `confirm-dialog`, gallery `button-loading`).
+

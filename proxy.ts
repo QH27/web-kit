@@ -24,6 +24,10 @@ export async function proxy(request: NextRequest) {
     if (error instanceof ApiError && error.statusCode === 401) {
       return endSession(request, error)
     }
+    if (!request.nextUrl.pathname.startsWith("/api/")) {
+      console.error("[proxy] Không thể làm mới phiên:", error)
+      return NextResponse.next()
+    }
     throw error
   }
 

@@ -38,7 +38,7 @@ Thư viện cho rich text, kanban, virtual list và crop ảnh đã được ch�
   - [ ] Phân trang server · `registry/blocks/data-table/data-table-pagination.tsx` · ghép lại · GĐ 3 · `manualPagination` + `rowCount` lấy từ `total`; `pageSize` tối đa 100
   - [ ] Chọn nhiều · `registry/blocks/data-table/data-table.tsx` · ghép lại · GĐ 3 · `rowSelectionFeature`, `getRowId` trả `id` dạng string
   - [ ] Ẩn cột · `registry/blocks/data-table/data-table-view-options.tsx` · ghép lại · GĐ 3 · `columnVisibilityFeature` + DropdownMenu
-  - [ ] Export CSV · `registry/lib/csv.ts` · tự viết · GĐ 3 · TanStack Table không có sẵn export; hàm thuần, escape dấu phẩy, ngoặc kép, xuống dòng; thêm BOM UTF-8 để Excel đọc đúng tiếng Việt
+  - [x] Export CSV · `registry/lib/csv.ts` · tự viết · GĐ 3 · TanStack Table không có sẵn export; hàm thuần, escape dấu phẩy, ngoặc kép, xuống dòng; thêm BOM UTF-8 để Excel đọc đúng tiếng Việt
 - [ ] Infinite list · `registry/blocks/infinite-list/infinite-list.tsx` · ghép lại · GĐ 5 · `useInfiniteQuery` + cursor theo contract (`nextCursor` là `null` thì dừng)
 - [ ] Virtual list · `registry/blocks/virtual-list/virtual-list.tsx` · ghép lại · GĐ 5 · TanStack Virtual v3
 - [ ] Kanban · `registry/blocks/kanban/kanban.tsx` · ghép lại · GĐ 5 · Card + dnd-kit, lo cả kéo thả lẫn chuyển động; kéo thả được bằng bàn phím
@@ -62,6 +62,8 @@ Thư viện cho rich text, kanban, virtual list và crop ảnh đã được ch�
 - [x] Breadcrumb · `components/ui/breadcrumb.tsx` · có sẵn · GĐ 2 · link dùng `render`, không dùng `asChild`
 - [ ] Command palette · `registry/blocks/command-palette/command-palette.tsx` · ghép lại · GĐ 5 · Command trong Dialog, mở bằng Ctrl+K hoặc ⌘K
 - [x] Dark mode · `registry/ui/mode-toggle.tsx` · ghép lại · GĐ 2 · theo hướng dẫn dark mode Next.js của shadcn, dùng `next-themes`
+- [ ] Theme presets · `registry/ui/theme-preset-picker.tsx` · tự viết · GĐ 5 · chọn bộ màu semantic + bo góc xem trực tiếp trên gallery và copy block CSS variables `globals.css`
+- [ ] Xem và copy code trên gallery · `app/(gallery)/code-preview.tsx` · tự viết · GĐ 5 · hiện mã nguồn thật và nút Copy ngay trên trang gallery cạnh lệnh `npx shadcn@latest add`
 
 ## Animation
 
@@ -82,17 +84,17 @@ Công cụ cho từng món lấy theo bảng animation trong `docs/ARCHITECTURE.
 - [x] API client · `lib/api/server.ts` · tự viết · GĐ 2 · phía server, theo `docs/API_CONTRACT.md`; kèm `lib/api/errors.ts` và `lib/api/browser.ts`
 - [x] Đăng nhập và refresh · `app/api/auth/` · tự viết · GĐ 2 · route handler + cookie `HttpOnly` + refresh một lần trong `proxy.ts`, theo `docs/ARCHITECTURE.md`
 - [ ] Optimistic update · `app/(examples)/crud/page.tsx` · có sẵn · GĐ 5 · dùng cơ chế optimistic của TanStack Query, trình bày trong trang mẫu CRUD; không tạo hook bọc
-- [ ] State trên URL · `registry/hooks/use-search-state.ts` · tự viết · GĐ 3 · `useSearchParams` + `router.replace`; parse bằng schema Zod vì URL là input
+- [x] State trên URL · `registry/hooks/use-search-state.ts` · tự viết · GĐ 3 · `useSearchParams` + `router.replace`; parse bằng schema Zod vì URL là input
 - [ ] Phân quyền · `registry/lib/permissions.ts` · tự viết · GĐ 5 · chờ nest-kit chốt shape `user` và vai trò; client chỉ ẩn UI, chặn thật ở nest-kit (403 `forbidden`)
-- [ ] Debounce · `registry/hooks/use-debounced-value.ts` · tự viết · GĐ 3
+- [x] Debounce · `registry/hooks/use-debounced-value.ts` · tự viết · GĐ 3
 - [ ] Countdown · `registry/hooks/use-countdown.ts` · tự viết · GĐ 5 · tính theo mốc thời gian đích, không cộng dồn `setInterval`
 - [ ] Copy · `registry/hooks/use-copy-to-clipboard.ts` · tự viết · GĐ 5 · `navigator.clipboard.writeText`; lỗi thì ném ra, không nuốt
 - [ ] Media query · `registry/hooks/use-media-query.ts` · tự viết · GĐ 5 · xem hook `use-mobile` shadcn cài kèm Sidebar trước; dùng `useSyncExternalStore`
 
 ## Helper
 
-- [ ] Format và parse tiền · `registry/lib/money.ts` · tự viết · GĐ 3 · `Intl.NumberFormat`; `{ amount, currency }`, `amount` là số nguyên theo đơn vị nhỏ nhất
-- [ ] Ngày/tuần/tháng/quý · `registry/lib/date-range.ts` · tự viết · GĐ 3 · nhận rõ múi giờ; tuần bắt đầu từ thứ Hai; ngày không giờ là chuỗi `YYYY-MM-DD`
+- [x] Format và parse tiền · `registry/lib/money.ts` · tự viết · GĐ 3 · `Intl.NumberFormat`; `{ amount, currency }`, `amount` là số nguyên theo đơn vị nhỏ nhất
+- [x] Ngày/tuần/tháng/quý · `registry/lib/date-range.ts` · tự viết · GĐ 3 · nhận rõ múi giờ; tuần bắt đầu từ thứ Hai; ngày không giờ là chuỗi `YYYY-MM-DD`
 - [ ] Thời gian tương đối · `registry/lib/relative-time.ts` · tự viết · GĐ 5 · `Intl.RelativeTimeFormat`
 - [ ] Slug tiếng Việt · `registry/lib/slug-vi.ts` · tự viết · GĐ 5 · bỏ dấu bằng `normalize("NFD")`, đổi riêng `đ`/`Đ` thành `d`
 - [ ] Dung lượng file · `registry/lib/file-size.ts` · tự viết · GĐ 5 · `Intl.NumberFormat`; ghi rõ dùng hệ 1024 hay 1000

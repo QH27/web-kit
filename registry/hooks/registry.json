@@ -1,4 +1,23 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "items": []
+  "items": [
+    {
+      "name": "use-debounced-value",
+      "type": "registry:hook",
+      "title": "useDebouncedValue",
+      "description": "Hook trì hoãn cập nhật giá trị trong khoảng delayMs, tự dọn timer khi unmount.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [{ "path": "use-debounced-value.ts", "type": "registry:hook" }]
+    },
+    {
+      "name": "use-search-state",
+      "type": "registry:hook",
+      "title": "useSearchState",
+      "description": "Hook đọc và đồng bộ state trên URL query string bằng useSearchParams + router.replace, validate qua Zod 4.",
+      "dependencies": ["zod"],
+      "registryDependencies": [],
+      "files": [{ "path": "use-search-state.ts", "type": "registry:hook" }]
+    }
+  ]
 }

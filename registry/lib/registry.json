@@ -1,4 +1,41 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "items": []
+  "items": [
+    {
+      "name": "money",
+      "type": "registry:lib",
+      "title": "Money",
+      "description": "Định dạng và parse tiền theo { amount, currency } bằng số nguyên đơn vị nhỏ nhất, không dùng số thực.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [{ "path": "money.ts", "type": "registry:lib" }]
+    },
+    {
+      "name": "phone-vn",
+      "type": "registry:lib",
+      "title": "Phone VN",
+      "description": "Kiểm tra, chuẩn hoá (0x / +84) và định dạng số điện thoại di động Việt Nam.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [{ "path": "phone-vn.ts", "type": "registry:lib" }]
+    },
+    {
+      "name": "date-range",
+      "type": "registry:lib",
+      "title": "Date Range",
+      "description": "Tính khoảng ngày, tuần (từ Thứ Hai), tháng, quý dạng YYYY-MM-DD theo múi giờ IANA.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [{ "path": "date-range.ts", "type": "registry:lib" }]
+    },
+    {
+      "name": "csv",
+      "type": "registry:lib",
+      "title": "CSV",
+      "description": "Xuất mảng đối tượng thành chuỗi CSV chuẩn RFC 4180, mặc định thêm BOM UTF-8 cho Excel.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [{ "path": "csv.ts", "type": "registry:lib" }]
+    }
+  ]
 }

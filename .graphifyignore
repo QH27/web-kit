@@ -1,0 +1,3 @@
+# Exclude installed third-party agent skills so the knowledge graph maps web-kit source only
+.claude/
+.agents/

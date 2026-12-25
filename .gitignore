@@ -43,3 +43,6 @@ next-env.d.ts
 
 # claude code
 .claude/settings.local.json
+
+# graphify generated knowledge graph
+/graphify-out/

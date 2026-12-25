@@ -81,12 +81,23 @@ describe("proxy", () => {
     }
   })
 
-  it("nest-kit hỏng thì báo lỗi, không coi là hết phiên", async () => {
+  it("nest-kit hỏng: trang ghi log rồi đi tiếp không xoá cookie, API vẫn báo lỗi", async () => {
     nest.mockRejectedValue(new TypeError("fetch failed"))
+    const errorLog = vi.spyOn(console, "error").mockImplementation(() => {})
 
-    await expect(proxy(visit("/", "wk_refresh=mat-mang"))).rejects.toThrow(
-      "fetch failed"
-    )
+    try {
+      const page = await proxy(visit("/", "wk_refresh=mat-mang-page"))
+      expect(page.headers.get("x-middleware-next")).toBe("1")
+      expect(page.cookies.get("wk_access")).toBeUndefined()
+      expect(page.cookies.get("wk_refresh")).toBeUndefined()
+      expect(errorLog).toHaveBeenCalledTimes(1)
+
+      await expect(
+        proxy(visit("/api/v1/orders", "wk_refresh=mat-mang-api"))
+      ).rejects.toThrow("fetch failed")
+    } finally {
+      errorLog.mockRestore()
+    }
   })
 
   it.each([

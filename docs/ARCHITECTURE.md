@@ -173,7 +173,7 @@ Trình duyệt chỉ gọi route handler của Next.js. Server Next.js giữ c�
    - Có `wk_access`: cho đi tiếp.
    - Không có `wk_access` nhưng có `wk_refresh`: gọi `refreshOnce()` ở `lib/api/refresh.ts`. Thành công thì ghi cookie mới lên response, và ghi đè cookie trong request chuyển tiếp để route handler và Server Component phía sau thấy token mới ngay trong request này. Đọc docs `proxy` đúng phiên bản trước khi viết phần này.
    - Refresh trả 401 bất kỳ (`refresh_token_invalid`, `refresh_token_expired`, `refresh_token_reused`): xoá cả hai cookie. Request trang thì chuyển về `/login`. Request `/api/*` thì trả 401 kèm body lỗi.
-   - Refresh hỏng vì lý do khác (nest-kit tắt, trả 500, trả sai contract): ném lỗi, cookie giữ nguyên. Lúc đó mọi trang trả 500, kể cả trang tĩnh, cho tới khi nest-kit chạy lại hoặc trình duyệt bỏ cookie. Chỉ gặp khi đã đăng nhập và `wk_access` đã hết hạn.
+   - Refresh hỏng vì lý do khác (nest-kit tắt, trả 500, trả sai contract): cookie giữ nguyên. Request trang thì ghi log rồi cho đi tiếp (trang gallery tĩnh vẫn xem được, trang cần API tự hiện lỗi); request `/api/*` vẫn ném lỗi 500.
    - Không có cookie nào: cho đi tiếp. Trang cần đăng nhập tự chuyển về `/login` trong layout phía server.
 5. **Đăng xuất**: `POST /api/auth/logout` gọi nest-kit với `{ refreshToken }` rồi xoá cookie. nest-kit trả 401 nghĩa là phiên đã chết, vẫn xoá cookie. Lỗi khác, kể cả không gọi được nest-kit, thì xoá cookie và trả lỗi cho trình duyệt. Riêng khi `wk_access` cũng đã hết hạn thì `proxy.ts` báo lỗi trước (bước 4) nên cookie còn nguyên.
 6. **Trình duyệt nhận 401**: `lib/api/browser.ts` ném `ApiError`. Xử lý 401 ở một chỗ duy nhất là `QueryCache`/`MutationCache` trong `app/providers.tsx`: tải lại cả trang tới `/login`. Trừ `invalid_credentials`: đó là gõ sai mật khẩu, form login tự hiện lỗi.
@@ -316,3 +316,5 @@ Kanban dùng dnd-kit cho cả logic lẫn chuyển động kéo, không trộn `
 | `app-header` ẩn các mục cha khi màn hình hẹp hơn 768 px | Chỉ đủ chỗ cho tên trang đang xem | 2026-12-24 |
 | Không nhớ trạng thái đóng của thanh bên sau khi tải lại trang | Muốn nhớ thì layout phải đọc cookie ở server, mọi trang gallery sẽ không còn là trang tĩnh | 2026-12-24 |
 | `app/global-error.tsx` dùng font của máy và luôn sáng | Font và theme do root layout đặt, mà trang này chỉ hiện khi root layout đã hỏng | 2026-12-24 |
+| Chỉnh `--destructive` chế độ sáng thành `oklch(0.55 0.22 27.325)` | Đạt tỷ lệ tương phản WCAG AA ≥ 4,5:1 cho nút đỏ và mô tả `Alert` | 2026-12-25 |
+| `proxy.ts` ghi log và cho request trang đi tiếp khi refresh lỗi không phải 401 | Trang gallery tĩnh không bị trả 500 khi `nest-kit` tắt; request `/api/*` vẫn ném lỗi | 2026-12-25 |
