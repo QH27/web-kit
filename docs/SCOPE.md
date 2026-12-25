@@ -20,12 +20,12 @@ Thư viện cho rich text, kanban, virtual list và crop ảnh đã được ch�
 
 ## Input
 
-- [ ] Password · `registry/ui/password-input.tsx` · ghép lại · GĐ 3 · InputGroup + InputGroupInput + nút hiện/ẩn trong InputGroupAddon
-- [ ] Tiền VND · `registry/ui/currency-input.tsx` · ghép lại · GĐ 3 · InputGroup; giá trị ra là `{ amount, currency }` theo contract, format và parse bằng `registry/lib/money.ts`
-- [ ] Số điện thoại VN · `registry/ui/phone-input-vn.tsx` · ghép lại · GĐ 3 · InputGroup; chuẩn hoá và kiểm tra số bằng hàm thuần `registry/lib/phone-vn.ts` (tự viết, có test)
-- [ ] Tag · `registry/ui/tag-input.tsx` · ghép lại · GĐ 3 · xem Combobox chọn nhiều của shadcn (Base UI) trước; không đủ thì InputGroup + Badge
-- [ ] Combobox tìm qua API · `registry/ui/async-combobox.tsx` · ghép lại · GĐ 3 · Combobox + `useQuery` của TanStack Query + `registry/hooks/use-debounced-value.ts`
-- [ ] Chọn khoảng ngày có mẫu tuần/tháng/quý · `registry/ui/date-range-picker.tsx` · ghép lại · GĐ 3 · Popover + Calendar + ToggleGroup cho các mẫu; tính khoảng bằng `registry/lib/date-range.ts`
+- [x] Password · `registry/ui/password-input.tsx` · ghép lại · GĐ 3 · InputGroup + InputGroupInput + nút hiện/ẩn trong InputGroupAddon
+- [x] Tiền VND · `registry/ui/currency-input.tsx` · ghép lại · GĐ 3 · InputGroup; giá trị ra là `{ amount, currency }` theo contract, format và parse bằng `registry/lib/money.ts`
+- [x] Số điện thoại VN · `registry/ui/phone-input-vn.tsx` · ghép lại · GĐ 3 · InputGroup; chuẩn hoá và kiểm tra số bằng hàm thuần `registry/lib/phone-vn.ts` (tự viết, có test)
+- [x] Tag · `registry/ui/tag-input.tsx` · ghép lại · GĐ 3 · xem Combobox chọn nhiều của shadcn (Base UI) trước; không đủ thì InputGroup + Badge
+- [x] Combobox tìm qua API · `registry/ui/async-combobox.tsx` · ghép lại · GĐ 3 · Combobox + `useQuery` của TanStack Query + `registry/hooks/use-debounced-value.ts`
+- [x] Chọn khoảng ngày có mẫu tuần/tháng/quý · `registry/ui/date-range-picker.tsx` · ghép lại · GĐ 3 · Popover + Calendar + ToggleGroup cho các mẫu; tính khoảng bằng `registry/lib/date-range.ts`
 - [ ] Upload có crop và progress · `registry/ui/image-upload.tsx` · ghép lại · GĐ 5 · crop bằng react-easy-crop; chờ nest-kit chốt contract upload; progress phải dùng `XMLHttpRequest` vì `fetch` không báo tiến độ upload
 - [ ] Rich text · `registry/ui/rich-text-editor.tsx` · ghép lại · GĐ 5 · Tiptap, style bằng token của shadcn
 - [ ] Form nhiều bước · `registry/blocks/multi-step-form/multi-step-form.tsx` · ghép lại · GĐ 3 · React Hook Form + Zod 4 + Field/FieldGroup; mỗi bước một schema, chỉ validate bước đang mở
@@ -48,8 +48,8 @@ Thư viện cho rich text, kanban, virtual list và crop ảnh đã được ch�
 
 ## Phản hồi
 
-- [ ] Confirm dialog dạng promise · `registry/ui/confirm-dialog.tsx` · ghép lại · GĐ 3 · AlertDialog; `await confirm({ title })` trả `true` hoặc `false`
-- [ ] Button loading · `components/ui/button.tsx` · có sẵn · GĐ 3 · không tạo component mới: `Button` + `Spinner data-icon="inline-start"` + `disabled`, theo skill `shadcn`
+- [x] Confirm dialog dạng promise · `registry/ui/confirm-dialog.tsx` · ghép lại · GĐ 3 · AlertDialog; `await confirm({ title })` trả `true` hoặc `false`
+- [x] Button loading · `components/ui/button.tsx` · có sẵn · GĐ 3 · không tạo component mới: `Button` + `Spinner data-icon="inline-start"` + `disabled`, theo skill `shadcn`
 - [x] Toast · `components/ui/toast.tsx` · có sẵn · GĐ 2 · toast của Base UI, gọi `toast.add()`; không cài sonner
 - [x] Skeleton · `components/ui/skeleton.tsx` · có sẵn · GĐ 2 · không tự viết div `animate-pulse`
 - [x] Trạng thái rỗng · `components/ui/empty.tsx` · có sẵn · GĐ 2 · Empty + EmptyHeader + EmptyTitle + EmptyDescription

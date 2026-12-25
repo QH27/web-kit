@@ -161,8 +161,10 @@ Chủ repo đã duyệt kế hoạch milestone ([docs/MILESTONES.md](docs/MILEST
 - DONE · M0 · Chỉnh `--destructive` light mode thành `oklch(0.55 0.22 27.325)` (WCAG AA ≥ 4,5:1); `proxy.ts` ghi log và cho request trang đi tiếp khi refresh lỗi không phải 401 (API vẫn ném lỗi); thêm `/graphify-out/` vào `.gitignore` và `.graphifyignore`; bổ sung Theme Presets & Xem/Copy code gallery vào `docs/SCOPE.md` (GĐ 5).
 - DONE · M1 · Hoàn thành 6 helper & hook lõi theo TDD: `registry/lib/money.ts`, `registry/lib/phone-vn.ts`, `registry/lib/date-range.ts`, `registry/lib/csv.ts`, `registry/hooks/use-debounced-value.ts`, `registry/hooks/use-search-state.ts`, khai báo `registry/lib/registry.json` & `registry/hooks/registry.json`, kèm 6 trang gallery.
 - DONE · M1 Gate (2026-12-25) · `npm test` (15 file, 96 test pass), `npm run typecheck` (exit 0), `npm run lint` (exit 0), `npm run build` (24/24 static routes, exit 0), `npx shadcn@latest registry validate ./registry.json` (6 file, 10 món hợp lệ), `graphify extract . --code-only` (589 nodes, 1374 edges).
+- DONE · M2 · Cài 7 primitive shadcn Base UI (`input-group`, `badge`, `combobox`, `popover`, `calendar`, `toggle-group`, `alert-dialog`). Xây theo TDD 7 component `registry/ui/` (`password-input`, `currency-input`, `phone-input-vn`, `tag-input`, `async-combobox`, `date-range-picker`, `confirm-dialog`), khai báo `registry/ui/registry.json`, kèm 8 trang gallery (gồm mẫu `button-loading`). Đã sửa ca biên `ConfirmDialogProvider` giải quyết hàng đợi idempotent khi huỷ hộp thoại đầu trong lúc có 2 lời gọi xếp hàng.
+- DONE · M2 Gate (2026-12-25) · `npm test` (22 file, 114 test pass), `npm run typecheck` (exit 0), `npm run lint` (exit 0), `npm run build` (32/32 static routes, exit 0), `npx shadcn@latest registry validate ./registry.json` (6 file, 17 món hợp lệ).
 
 ## Tiếp theo
 
-- **Milestone 2 (GĐ 3B):** 8 món Input & Phản hồi (`password-input`, `currency-input`, `phone-input-vn`, `tag-input`, `async-combobox`, `date-range-picker`, `confirm-dialog`, gallery `button-loading`).
+- **Milestone 3 (GĐ 3C — tier `pro` / effort cao):** 2 block lớn hoàn tất GĐ 3 (`multi-step-form` + `data-table` với `@tanstack/react-table` v9).
 

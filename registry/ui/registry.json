@@ -19,6 +19,80 @@
       "dependencies": ["lucide-react"],
       "registryDependencies": ["button", "empty", "spinner"],
       "files": [{ "path": "error-state.tsx", "type": "registry:component" }]
+    },
+    {
+      "name": "password-input",
+      "type": "registry:component",
+      "title": "Password Input",
+      "description": "Ô nhập mật khẩu kèm nút hiện/ẩn trong InputGroupAddon.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["input-group"],
+      "files": [{ "path": "password-input.tsx", "type": "registry:component" }]
+    },
+    {
+      "name": "currency-input",
+      "type": "registry:component",
+      "title": "Currency Input",
+      "description": "Ô nhập tiền tệ trả { amount, currency } theo đơn vị nhỏ nhất, định dạng và parse bằng money.ts.",
+      "dependencies": [],
+      "registryDependencies": ["input-group", "QH27/web-kit/money"],
+      "files": [{ "path": "currency-input.tsx", "type": "registry:component" }]
+    },
+    {
+      "name": "phone-input-vn",
+      "type": "registry:component",
+      "title": "Phone Input VN",
+      "description": "Ô nhập số điện thoại di động Việt Nam, chuẩn hoá nội địa hoặc E.164 bằng phone-vn.ts.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["input-group", "QH27/web-kit/phone-vn"],
+      "files": [{ "path": "phone-input-vn.tsx", "type": "registry:component" }]
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:component",
+      "title": "Tag Input",
+      "description": "Ô nhập nhiều thẻ tự do bằng Enter/dấu phẩy, hỗ trợ dán nhiều thẻ, chống trùng và giới hạn số thẻ.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["badge"],
+      "files": [{ "path": "tag-input.tsx", "type": "registry:component" }]
+    },
+    {
+      "name": "async-combobox",
+      "type": "registry:component",
+      "title": "Async Combobox",
+      "description": "Combobox tìm kiếm bất đồng bộ ghép TanStack Query và useDebouncedValue, đủ trạng thái tải/lỗi/rỗng.",
+      "dependencies": ["@tanstack/react-query"],
+      "registryDependencies": [
+        "button",
+        "combobox",
+        "spinner",
+        "QH27/web-kit/use-debounced-value"
+      ],
+      "files": [{ "path": "async-combobox.tsx", "type": "registry:component" }]
+    },
+    {
+      "name": "date-range-picker",
+      "type": "registry:component",
+      "title": "Date Range Picker",
+      "description": "Bộ chọn khoảng ngày YYYY-MM-DD có mẫu tuần/tháng/quý theo múi giờ IANA.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "button",
+        "calendar",
+        "popover",
+        "toggle-group",
+        "QH27/web-kit/date-range"
+      ],
+      "files": [{ "path": "date-range-picker.tsx", "type": "registry:component" }]
+    },
+    {
+      "name": "confirm-dialog",
+      "type": "registry:component",
+      "title": "Confirm Dialog",
+      "description": "Hộp thoại xác nhận dạng promise (await confirm({ title }) trả true/false) dùng AlertDialog.",
+      "dependencies": [],
+      "registryDependencies": ["alert-dialog"],
+      "files": [{ "path": "confirm-dialog.tsx", "type": "registry:component" }]
     }
   ]
 }

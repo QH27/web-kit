@@ -4,7 +4,12 @@ import lib from "@/registry/lib/registry.json"
 import motion from "@/registry/motion/registry.json"
 import ui from "@/registry/ui/registry.json"
 
-type SourceItem = { name: string; title: string; description: string }
+type SourceItem = {
+  name: string
+  title: string
+  description: string
+  address?: string
+}
 
 export type GalleryItem = {
   title: string
@@ -22,6 +27,12 @@ const shadcnItems: SourceItem[] = [
     name: "breadcrumb",
     title: "Breadcrumb",
     description: "Đường dẫn từ trang chủ tới trang đang xem.",
+  },
+  {
+    name: "button-loading",
+    title: "Button Loading",
+    description: "Mẫu nút đang xử lý ghép Button + Spinner + disabled + focusableWhenDisabled.",
+    address: "button spinner",
   },
   {
     name: "empty",
@@ -44,11 +55,11 @@ function toGroup(label: string, source: SourceItem[], addressPrefix: string) {
   return {
     label,
     items: source.map(
-      ({ name, title, description }): GalleryItem => ({
+      ({ name, title, description, address }): GalleryItem => ({
         title,
         description,
         href: `/${name}`,
-        address: `${addressPrefix}${name}`,
+        address: address ?? `${addressPrefix}${name}`,
       })
     ),
   }
