@@ -101,6 +101,7 @@ Chiều phụ thuộc: `app` → `registry` → `components/ui`. Code trong `reg
 - Sửa ít nhất có thể. Không refactor, đổi tên hay format lại phần không liên quan. Thấy lỗi khác thì báo, không tự sửa.
 - Chưa có bằng chứng thì chưa sửa bug. Dùng skill `debug-with-evidence`.
 - Không chắc về API của thư viện thì đọc tài liệu đúng phiên bản đang cài, không viết theo trí nhớ.
+- Trước mỗi task, đánh giá độ phức tạp và chọn model agent + mức effort phù hợp để tối ưu token theo `.agents/rules/model-effort-routing.md` (nhẹ: `flash_lite`/Haiku, vừa: `flash`/Sonnet, nặng: `pro`/Opus; chỉ nâng tầng khi thật sự cần hoặc khi Gate fail).
 
 ## Thế nào là xong một việc
 

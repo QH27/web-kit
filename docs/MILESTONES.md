@@ -27,6 +27,7 @@ Không chuyển sang milestone tiếp theo và không commit/push nếu bất k�
 
 ## Chiến lược dùng Skill (tối ưu token & chuẩn logic nghiệp vụ)
 
+- **Chọn model & effort theo độ phức tạp:** áp dụng `.agents/rules/model-effort-routing.md` (`flash_lite` / effort thấp cho tra cứu & sửa nhỏ; `flash` / effort vừa cho component/helper/gallery chuẩn; `pro` / effort cao cho block phức tạp, animation khó, debug đa lớp). Sau khi hoàn thành 1 milestone, cập nhật `model_tier` của lịch chạy tự động cho khớp milestone kế tiếp (nâng lên `pro` nếu milestone `flash` bị kẹt Gate cần lượt +5h tiếp tục).
 - **Giảm token đọc repo:** chạy `graphify extract . --code-only` (0 LLM token) và dùng `graphify query/def/callers/importers` thay vì grep/đọc lặp lại toàn bộ codebase.
 - **Tối giản code:** `ponytail` + `vercel-composition-patterns` (ưu tiên shadcn Base UI có sẵn, tránh abstraction thừa).
 - **Logic & TDD:** `add-helper` / `add-component` / `add-animation` + `test-driven-development` (viết test ca biên trước).
@@ -35,16 +36,16 @@ Không chuyển sang milestone tiếp theo và không commit/push nếu bất k�
 
 ## Trạng thái các Milestone
 
-| Milestone | Giai đoạn | Phạm vi chính | Trạng thái |
-|---|---|---|---|
-| **M0** | Chốt nền GĐ 2 | `--destructive` WCAG AA, `proxy.ts` cho trang tĩnh đi tiếp khi `nest-kit` tắt, `.graphifyignore` + `graphify-out/`, bổ sung Theme Presets & Copy Code vào `SCOPE.md` | `[x]` Xong (2026-12-25) |
-| **M1** | GĐ 3A | 6 helper & hook lõi: `money`, `phone-vn`, `date-range`, `csv`, `use-debounced-value`, `use-search-state` + TDD + registry + gallery | `[x]` Xong (2026-12-25) |
-| **M2** | GĐ 3B | 8 món Input & Phản hồi: `password-input`, `currency-input`, `phone-input-vn`, `tag-input`, `async-combobox`, `date-range-picker`, `confirm-dialog`, gallery `button-loading` | `[ ]` Chờ |
-| **M3** | GĐ 3C | 2 block lớn (hoàn tất GĐ 3): `multi-step-form` + `data-table` (cài `@tanstack/react-table` v9; sort, filter, phân trang server, chọn nhiều, ẩn cột, Export CSV, đồng bộ URL qua `use-search-state`, dùng dữ liệu mock trong `app/(gallery)/data-table/demo.tsx` khớp `docs/API_CONTRACT.md`) | `[ ]` Chờ |
-| **M4** | GĐ 4 | Cài `motion` 15.x + `<MotionConfig reducedMotion="user">` + 9 món Animation: `motion-tokens`, `reveal`, `count-up`, `animated-tabs`, `text-reveal`, `collapse`, `marquee`, `page-transition`, `shared-element` (0 CLS, reduced motion, nút Chạy lại) | `[ ]` Chờ |
-| **M5** | GĐ 5A | `theme-preset-picker`, `code-preview` + nút Copy trên gallery; 6 helper/hook (`relative-time`, `slug-vi`, `file-size`, `use-countdown`, `use-copy-to-clipboard`, `use-media-query`); 4 UI/block (`timeline`, `stat-card`, `chart`, `command-palette`) | `[ ]` Chờ |
-| **M6** | GĐ 5B | 3 block nâng cao có thư viện đã duyệt: `virtual-list` (`@tanstack/react-virtual` v3), `kanban` (`dnd-kit`), `rich-text-editor` (`@tiptap/react`) | `[ ]` Chờ |
-| **M7** | GĐ 5C | Tích hợp `nest-kit` & trang mẫu (`register`, `profile`, `dashboard`, `infinite-list`, `image-upload`, `permissions`, `crud/*`) — **Dừng chờ chủ repo & `nest-kit`** | `[ ]` Chờ `nest-kit` |
+| Milestone | Giai đoạn | Model / Effort | Phạm vi chính | Trạng thái |
+|---|---|---|---|---|
+| **M0** | Chốt nền GĐ 2 | `flash` / vừa | `--destructive` WCAG AA, `proxy.ts` cho trang tĩnh đi tiếp khi `nest-kit` tắt, `.graphifyignore` + `graphify-out/`, bổ sung Theme Presets & Copy Code vào `SCOPE.md` | `[x]` Xong (2026-12-25) |
+| **M1** | GĐ 3A | `flash` / vừa | 6 helper & hook lõi: `money`, `phone-vn`, `date-range`, `csv`, `use-debounced-value`, `use-search-state` + TDD + registry + gallery | `[x]` Xong (2026-12-25) |
+| **M2** | GĐ 3B | `flash` / vừa | 8 món Input & Phản hồi: `password-input`, `currency-input`, `phone-input-vn`, `tag-input`, `async-combobox`, `date-range-picker`, `confirm-dialog`, gallery `button-loading` | `[ ]` Chờ |
+| **M3** | GĐ 3C | `pro` / cao | 2 block lớn (hoàn tất GĐ 3): `multi-step-form` + `data-table` (cài `@tanstack/react-table` v9; sort, filter, phân trang server, chọn nhiều, ẩn cột, Export CSV, đồng bộ URL qua `use-search-state`, dùng dữ liệu mock trong `app/(gallery)/data-table/demo.tsx` khớp `docs/API_CONTRACT.md`) | `[ ]` Chờ |
+| **M4** | GĐ 4 | `pro` / cao | Cài `motion` 15.x + `<MotionConfig reducedMotion="user">` + 9 món Animation: `motion-tokens`, `reveal`, `count-up`, `animated-tabs`, `text-reveal`, `collapse`, `marquee`, `page-transition`, `shared-element` (0 CLS, reduced motion, nút Chạy lại) | `[ ]` Chờ |
+| **M5** | GĐ 5A | `flash` / vừa | `theme-preset-picker`, `code-preview` + nút Copy trên gallery; 6 helper/hook (`relative-time`, `slug-vi`, `file-size`, `use-countdown`, `use-copy-to-clipboard`, `use-media-query`); 4 UI/block (`timeline`, `stat-card`, `chart`, `command-palette`) | `[ ]` Chờ |
+| **M6** | GĐ 5B | `pro` / cao | 3 block nâng cao có thư viện đã duyệt: `virtual-list` (`@tanstack/react-virtual` v3), `kanban` (`dnd-kit`), `rich-text-editor` (`@tiptap/react`) | `[ ]` Chờ |
+| **M7** | GĐ 5C | `pro` / cao | Tích hợp `nest-kit` & trang mẫu (`register`, `profile`, `dashboard`, `infinite-list`, `image-upload`, `permissions`, `crud/*`) — **Dừng chờ chủ repo & `nest-kit`** | `[ ]` Chờ `nest-kit` |
 
 ## Ghi chú triển khai từng Milestone
 
