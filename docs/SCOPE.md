@@ -69,15 +69,15 @@ Thư viện cho rich text, kanban, virtual list và crop ảnh đã được ch�
 
 Công cụ cho từng món lấy theo bảng animation trong `docs/ARCHITECTURE.md`.
 
-- [ ] Token thời lượng và easing · `registry/motion/motion-tokens.ts` · tự viết · GĐ 4 · nguồn chung cho mọi món bên dưới
-- [ ] Fade và stagger khi scroll · `registry/motion/reveal.tsx` · tự viết · GĐ 4 · `motion`: `whileInView` + `viewport={{ once: true }}` + `stagger()`
-- [ ] Chuyển trang · `registry/motion/page-transition.tsx` · tự viết · GĐ 4 · `<ViewTransition>` + `transitionTypes` trên `next/link`
-- [ ] Shared element · `registry/motion/shared-element.tsx` · tự viết · GĐ 4 · `<ViewTransition name share>` giữa hai trang
-- [ ] Số chạy · `registry/motion/count-up.tsx` · tự viết · GĐ 4 · `motion` bản miễn phí (motion value); không dùng `AnimateNumber` vì thuộc Motion+ trả phí
-- [ ] Tab indicator · `registry/motion/animated-tabs.tsx` · ghép lại · GĐ 4 · xem Tabs của shadcn (Base UI) đã có indicator chưa; chưa có thì Tabs + `layoutId` của `motion`
-- [ ] Marquee · `registry/motion/marquee.tsx` · tự viết · GĐ 4 · CSS keyframes chạy `transform`; không dùng `Ticker` vì thuộc Motion+ trả phí; dừng khi hover và khi reduced motion
-- [ ] Text reveal · `registry/motion/text-reveal.tsx` · tự viết · GĐ 4 · `motion` + tự tách chữ; không dùng `splitText` vì thuộc Motion+ trả phí; giữ nguyên câu cho trình đọc màn hình
-- [ ] Mở/đóng theo chiều cao · `registry/motion/collapse.tsx` · tự viết · GĐ 4 · `motion` với `height: "auto"`; Accordion và Collapsible của shadcn giữ animation CSS có sẵn
+- [x] Token thời lượng và easing · `registry/motion/motion-tokens.ts` · tự viết · GĐ 4 · nguồn chung cho mọi món bên dưới
+- [x] Fade và stagger khi scroll · `registry/motion/reveal.tsx` · tự viết · GĐ 4 · `motion`: `whileInView` + `viewport={{ once: true }}` + `stagger()`
+- [x] Chuyển trang · `registry/motion/page-transition.tsx` · tự viết · GĐ 4 · `<ViewTransition>` + `transitionTypes` trên `next/link`
+- [x] Shared element · `registry/motion/shared-element.tsx` · tự viết · GĐ 4 · `<ViewTransition name share>` giữa hai trang
+- [x] Số chạy · `registry/motion/count-up.tsx` · tự viết · GĐ 4 · `motion` bản miễn phí (motion value); không dùng `AnimateNumber` vì thuộc Motion+ trả phí
+- [x] Tab indicator · `registry/motion/animated-tabs.tsx` · ghép lại · GĐ 4 · xem Tabs của shadcn (Base UI) đã có indicator chưa; chưa có thì Tabs + `layoutId` của `motion`
+- [x] Marquee · `registry/motion/marquee.tsx` · tự viết · GĐ 4 · CSS keyframes chạy `transform`; không dùng `Ticker` vì thuộc Motion+ trả phí; dừng khi hover và khi reduced motion
+- [x] Text reveal · `registry/motion/text-reveal.tsx` · tự viết · GĐ 4 · `motion` + tự tách chữ; không dùng `splitText` vì thuộc Motion+ trả phí; giữ nguyên câu cho trình đọc màn hình
+- [x] Mở/đóng theo chiều cao · `registry/motion/collapse.tsx` · tự viết · GĐ 4 · `motion` với `height: "auto"`; Accordion và Collapsible của shadcn giữ animation CSS có sẵn
 
 ## Logic
 

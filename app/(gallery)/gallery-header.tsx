@@ -12,6 +12,18 @@ const home: Crumb = { title: "web-kit", href: "/" }
 export function GalleryHeader({ items }: { items: Crumb[] }) {
   const pathname = usePathname()
   const current = items.find((item) => item.href === pathname)
+  if (current) {
+    return <AppHeader breadcrumbs={[home, current]} />
+  }
 
-  return <AppHeader breadcrumbs={current ? [home, current] : [home]} />
+  const parent = items.find(
+    (item) => item.href !== "/" && pathname.startsWith(`${item.href}/`)
+  )
+  return (
+    <AppHeader
+      breadcrumbs={
+        parent ? [home, parent, { title: "Chi tiết", href: pathname }] : [home]
+      }
+    />
+  )
 }

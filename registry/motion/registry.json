@@ -1,4 +1,202 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "items": []
+  "items": [
+    {
+      "name": "motion-tokens",
+      "type": "registry:component",
+      "title": "Motion Tokens",
+      "description": "Token thời lượng (fast, base, slow) và đường cong easing dùng chung cho cả motion và biến CSS --motion-*.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "cssVars": {
+        "light": {
+          "motion-fast": "150ms",
+          "motion-base": "250ms",
+          "motion-slow": "400ms",
+          "motion-ease-out": "cubic-bezier(0.22, 1, 0.36, 1)",
+          "motion-ease-in-out": "cubic-bezier(0.65, 0, 0.35, 1)"
+        }
+      },
+      "files": [
+        { "path": "motion-tokens.ts", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "reveal",
+      "type": "registry:component",
+      "title": "Reveal",
+      "description": "Hiệu ứng fade và stagger khi cuộn vào khung nhìn bằng motion (whileInView, viewport once, 0 CLS).",
+      "dependencies": ["motion"],
+      "registryDependencies": ["QH27/web-kit/motion-tokens"],
+      "files": [
+        { "path": "reveal.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "count-up",
+      "type": "registry:component",
+      "title": "Count Up",
+      "description": "Hiệu ứng số chạy dùng motion value bản miễn phí, giữ sẵn bề rộng số cuối (tabular-nums) và hiện ngay số cuối khi reduced motion.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["QH27/web-kit/motion-tokens"],
+      "files": [
+        { "path": "count-up.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "animated-tabs",
+      "type": "registry:component",
+      "title": "Animated Tabs",
+      "description": "Tab có thanh chỉ báo trượt mượt ghép Tabs của shadcn (Base UI) với layoutId của motion.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["tabs", "QH27/web-kit/motion-tokens"],
+      "files": [
+        { "path": "animated-tabs.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "text-reveal",
+      "type": "registry:component",
+      "title": "Text Reveal",
+      "description": "Hiện chữ theo từ hoặc cụm ký tự tiếng Việt bằng motion, giữ nguyên câu hoàn chỉnh cho trình đọc màn hình.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["QH27/web-kit/motion-tokens"],
+      "files": [
+        { "path": "text-reveal.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "collapse",
+      "type": "registry:component",
+      "title": "Collapse",
+      "description": "Mở/đóng nội dung theo chiều cao tự động bằng motion AnimatePresence, tắt tức thì khi reduced motion.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["QH27/web-kit/motion-tokens"],
+      "files": [
+        { "path": "collapse.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "marquee",
+      "type": "registry:component",
+      "title": "Marquee",
+      "description": "Dải chạy ngang bằng CSS keyframes (transform), dừng khi hover/focus và dừng hẳn khi bật prefers-reduced-motion.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "css": {
+        "@keyframes wk-marquee": {
+          "from": { "transform": "translate3d(0, 0, 0)" },
+          "to": {
+            "transform": "translate3d(calc(-50% - var(--marquee-gap, 1rem) / 2), 0, 0)"
+          }
+        },
+        ".wk-marquee-track": {
+          "animation": "wk-marquee var(--marquee-duration, 24s) linear infinite",
+          "animation-direction": "var(--marquee-direction, normal)"
+        },
+        "[data-marquee-pause=\"true\"]:hover .wk-marquee-track, [data-marquee-pause=\"true\"]:focus-within .wk-marquee-track": {
+          "animation-play-state": "paused"
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          ".wk-marquee-track": {
+            "animation": "none !important",
+            "transform": "none !important"
+          },
+          ".wk-marquee-clone": {
+            "display": "none !important"
+          }
+        }
+      },
+      "files": [
+        { "path": "marquee.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "page-transition",
+      "type": "registry:component",
+      "title": "Page Transition",
+      "description": "Chuyển trang có hướng bằng React <ViewTransition> và transitionTypes trên next/link, đặt trong page (không đặt trong layout).",
+      "dependencies": [],
+      "registryDependencies": ["QH27/web-kit/motion-tokens"],
+      "css": {
+        "@keyframes wk-vt-fade": {
+          "from": { "opacity": "0" },
+          "to": { "opacity": "1" }
+        },
+        "@keyframes wk-vt-slide": {
+          "from": { "translate": "var(--wk-vt-slide-offset, 0px)" },
+          "to": { "translate": "0px" }
+        },
+        "::view-transition": {
+          "pointer-events": "none"
+        },
+        "::view-transition-old(.wk-vt-fade-out)": {
+          "animation": "var(--motion-fast) var(--motion-ease-out) both wk-vt-fade reverse"
+        },
+        "::view-transition-new(.wk-vt-fade-in)": {
+          "animation": "var(--motion-base) var(--motion-ease-out) both wk-vt-fade"
+        },
+        "::view-transition-old(.wk-vt-nav-forward)": {
+          "--wk-vt-slide-offset": "-32px",
+          "animation": "var(--motion-fast) var(--motion-ease-out) both wk-vt-fade reverse, var(--motion-slow) var(--motion-ease-in-out) both wk-vt-slide reverse"
+        },
+        "::view-transition-new(.wk-vt-nav-forward)": {
+          "--wk-vt-slide-offset": "32px",
+          "animation": "var(--motion-base) var(--motion-ease-out) var(--motion-fast) both wk-vt-fade, var(--motion-slow) var(--motion-ease-in-out) both wk-vt-slide"
+        },
+        "::view-transition-old(.wk-vt-nav-back)": {
+          "--wk-vt-slide-offset": "32px",
+          "animation": "var(--motion-fast) var(--motion-ease-out) both wk-vt-fade reverse, var(--motion-slow) var(--motion-ease-in-out) both wk-vt-slide reverse"
+        },
+        "::view-transition-new(.wk-vt-nav-back)": {
+          "--wk-vt-slide-offset": "-32px",
+          "animation": "var(--motion-base) var(--motion-ease-out) var(--motion-fast) both wk-vt-fade, var(--motion-slow) var(--motion-ease-in-out) both wk-vt-slide"
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*)": {
+            "animation-duration": "0s !important",
+            "animation-delay": "0s !important"
+          }
+        }
+      },
+      "files": [
+        { "path": "page-transition.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "shared-element",
+      "type": "registry:component",
+      "title": "Shared Element",
+      "description": "Chuyển tiếp phần tử chung giữa hai trang bằng React <ViewTransition name share> với tên duy nhất theo id.",
+      "dependencies": [],
+      "registryDependencies": ["QH27/web-kit/motion-tokens"],
+      "css": {
+        "::view-transition-group(.wk-vt-morph)": {
+          "animation-duration": "var(--motion-slow)",
+          "animation-timing-function": "var(--motion-ease-in-out)"
+        },
+        "::view-transition-group(.wk-vt-text-morph)": {
+          "animation-duration": "var(--motion-slow)",
+          "animation-timing-function": "var(--motion-ease-in-out)"
+        },
+        "::view-transition-old(.wk-vt-text-morph)": {
+          "display": "none"
+        },
+        "::view-transition-new(.wk-vt-text-morph)": {
+          "animation": "none",
+          "object-fit": "none",
+          "object-position": "left top"
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*)": {
+            "animation-duration": "0s !important",
+            "animation-delay": "0s !important"
+          }
+        }
+      },
+      "files": [
+        { "path": "shared-element.tsx", "type": "registry:component" }
+      ]
+    }
+  ]
 }

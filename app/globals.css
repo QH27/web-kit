@@ -81,6 +81,12 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  /* Token thời lượng và easing đồng bộ với registry/motion/motion-tokens.ts */
+  --motion-fast: 150ms;
+  --motion-base: 250ms;
+  --motion-slow: 400ms;
+  --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 .dark {
@@ -129,6 +135,105 @@
   }
 }
 
+/* Keyframes cho Marquee (chỉ chạy transform để giữ 0 layout shift). */
+@keyframes wk-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(calc(-50% - var(--marquee-gap, 1rem) / 2), 0, 0);
+  }
+}
+
+.wk-marquee-track {
+  animation: wk-marquee var(--marquee-duration, 24s) linear infinite;
+  animation-direction: var(--marquee-direction, normal);
+}
+
+[data-marquee-pause="true"]:hover .wk-marquee-track,
+[data-marquee-pause="true"]:focus-within .wk-marquee-track {
+  animation-play-state: paused;
+}
+
+/* ViewTransition recipes lấy từ skill vercel-react-view-transitions, dùng token --motion-*. */
+@keyframes wk-vt-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes wk-vt-slide {
+  from {
+    translate: var(--wk-vt-slide-offset, 0px);
+  }
+  to {
+    translate: 0px;
+  }
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(.wk-vt-fade-out) {
+  animation: var(--motion-fast) var(--motion-ease-out) both wk-vt-fade reverse;
+}
+
+::view-transition-new(.wk-vt-fade-in) {
+  animation: var(--motion-base) var(--motion-ease-out) both wk-vt-fade;
+}
+
+::view-transition-old(.wk-vt-nav-forward) {
+  --wk-vt-slide-offset: -32px;
+  animation:
+    var(--motion-fast) var(--motion-ease-out) both wk-vt-fade reverse,
+    var(--motion-slow) var(--motion-ease-in-out) both wk-vt-slide reverse;
+}
+
+::view-transition-new(.wk-vt-nav-forward) {
+  --wk-vt-slide-offset: 32px;
+  animation:
+    var(--motion-base) var(--motion-ease-out) var(--motion-fast) both wk-vt-fade,
+    var(--motion-slow) var(--motion-ease-in-out) both wk-vt-slide;
+}
+
+::view-transition-old(.wk-vt-nav-back) {
+  --wk-vt-slide-offset: 32px;
+  animation:
+    var(--motion-fast) var(--motion-ease-out) both wk-vt-fade reverse,
+    var(--motion-slow) var(--motion-ease-in-out) both wk-vt-slide reverse;
+}
+
+::view-transition-new(.wk-vt-nav-back) {
+  --wk-vt-slide-offset: -32px;
+  animation:
+    var(--motion-base) var(--motion-ease-out) var(--motion-fast) both wk-vt-fade,
+    var(--motion-slow) var(--motion-ease-in-out) both wk-vt-slide;
+}
+
+::view-transition-group(.wk-vt-morph) {
+  animation-duration: var(--motion-slow);
+  animation-timing-function: var(--motion-ease-in-out);
+}
+
+::view-transition-group(.wk-vt-text-morph) {
+  animation-duration: var(--motion-slow);
+  animation-timing-function: var(--motion-ease-in-out);
+}
+
+::view-transition-old(.wk-vt-text-morph) {
+  display: none;
+}
+
+::view-transition-new(.wk-vt-text-morph) {
+  animation: none;
+  object-fit: none;
+  object-position: left top;
+}
+
 /* Component của shadcn không tự xử lý prefers-reduced-motion. Tắt chuyển động
    của chúng ở đây, không sửa từng file trong components/ui. Vòng quay giữ
    nguyên vì nó báo đang tải. */
@@ -137,5 +242,21 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .wk-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .wk-marquee-clone {
+    display: none !important;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
 }
