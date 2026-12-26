@@ -36,6 +36,33 @@
       "dependencies": [],
       "registryDependencies": [],
       "files": [{ "path": "csv.ts", "type": "registry:lib" }]
+    },
+    {
+      "name": "relative-time",
+      "type": "registry:lib",
+      "title": "Relative Time",
+      "description": "Định dạng thời gian tương đối (vừa xong, 5 phút trước, hôm qua, sau 2 tuần) bằng Intl.RelativeTimeFormat.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [{ "path": "relative-time.ts", "type": "registry:lib" }]
+    },
+    {
+      "name": "slug-vi",
+      "type": "registry:lib",
+      "title": "Slug VI",
+      "description": "Chuyển chuỗi tiếng Việt có dấu (gồm đ/Đ) thành slug URL chuẩn ASCII không dấu.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [{ "path": "slug-vi.ts", "type": "registry:lib" }]
+    },
+    {
+      "name": "file-size",
+      "type": "registry:lib",
+      "title": "File Size",
+      "description": "Định dạng dung lượng tệp bằng Intl.NumberFormat, hỗ trợ rõ ràng hệ nhị phân 1024 (KB/KiB) và thập phân 1000.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [{ "path": "file-size.ts", "type": "registry:lib" }]
     }
   ]
 }

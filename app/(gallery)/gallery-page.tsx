@@ -1,6 +1,8 @@
+import { CodePreview } from "./code-preview"
+import { CopyButton } from "./copy-button"
 import type { GalleryItem } from "./gallery-items"
 
-/** Khung chung của trang một món: tên, mô tả, lệnh cài, rồi tới các trạng thái. */
+/** Khung chung của trang một món: tên, mô tả, lệnh cài kèm nút Copy, xem mã nguồn thật, rồi tới các trạng thái. */
 export function GalleryPage({
   item,
   children,
@@ -8,6 +10,8 @@ export function GalleryPage({
   item: GalleryItem
   children: React.ReactNode
 }) {
+  const installCommand = `npx shadcn@latest add ${item.address}`
+
   return (
     <div className="flex flex-col gap-10">
       <header className="flex flex-col gap-3">
@@ -15,12 +19,21 @@ export function GalleryPage({
           {item.title}
         </h1>
         <p className="text-muted-foreground">{item.description}</p>
-        <pre
-          translate="no"
-          className="rounded-lg bg-muted px-3 py-2 font-mono text-sm wrap-anywhere whitespace-pre-wrap"
-        >
-          <code>npx shadcn@latest add {item.address}</code>
-        </pre>
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted px-3 py-2">
+          <pre
+            translate="no"
+            className="min-w-0 flex-1 font-mono text-sm wrap-anywhere whitespace-pre-wrap"
+          >
+            <code>{installCommand}</code>
+          </pre>
+          <CopyButton
+            text={installCommand}
+            ariaLabel={`Sao chép lệnh cài ${item.title}`}
+          />
+        </div>
+        {item.sourceFiles.length > 0 && (
+          <CodePreview files={item.sourceFiles} />
+        )}
       </header>
       {children}
     </div>

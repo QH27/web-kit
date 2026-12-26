@@ -93,6 +93,39 @@
       "dependencies": [],
       "registryDependencies": ["alert-dialog"],
       "files": [{ "path": "confirm-dialog.tsx", "type": "registry:component" }]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:component",
+      "title": "Timeline",
+      "description": "Danh sách mốc thời gian dọc ngữ nghĩa, chỉ dùng token màu semantic và tương thích sáng/tối.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [{ "path": "timeline.tsx", "type": "registry:component" }]
+    },
+    {
+      "name": "stat-card",
+      "type": "registry:component",
+      "title": "Stat Card",
+      "description": "Thẻ hiển thị chỉ số ghép Card và Badge, hỗ trợ định dạng tiền tệ qua registry/lib/money.ts và trạng thái Skeleton.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["badge", "card", "skeleton", "QH27/web-kit/money"],
+      "files": [{ "path": "stat-card.tsx", "type": "registry:component" }]
+    },
+    {
+      "name": "theme-preset-picker",
+      "type": "registry:component",
+      "title": "Theme Preset Picker",
+      "description": "Chọn bộ màu semantic OKLCH chuẩn WCAG AA và độ bo góc, xem trực tiếp trên trang và sao chép khối CSS globals.css.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "button",
+        "toast",
+        "QH27/web-kit/use-copy-to-clipboard"
+      ],
+      "files": [
+        { "path": "theme-preset-picker.tsx", "type": "registry:component" }
+      ]
     }
   ]
 }

@@ -18,6 +18,33 @@
       "dependencies": ["zod"],
       "registryDependencies": [],
       "files": [{ "path": "use-search-state.ts", "type": "registry:hook" }]
+    },
+    {
+      "name": "use-countdown",
+      "type": "registry:hook",
+      "title": "useCountdown",
+      "description": "Đếm ngược chính xác theo mốc thời gian đích (không cộng dồn sai số setInterval).",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [{ "path": "use-countdown.ts", "type": "registry:hook" }]
+    },
+    {
+      "name": "use-copy-to-clipboard",
+      "type": "registry:hook",
+      "title": "useCopyToClipboard",
+      "description": "Sao chép văn bản bằng navigator.clipboard.writeText, tự reset trạng thái và ném lỗi rõ ràng khi thất bại.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [{ "path": "use-copy-to-clipboard.ts", "type": "registry:hook" }]
+    },
+    {
+      "name": "use-media-query",
+      "type": "registry:hook",
+      "title": "useMediaQuery",
+      "description": "Theo dõi CSS media query an toàn cho SSR bằng useSyncExternalStore.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [{ "path": "use-media-query.ts", "type": "registry:hook" }]
     }
   ]
 }

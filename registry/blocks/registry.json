@@ -79,6 +79,20 @@
           "type": "registry:block"
         }
       ]
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:block",
+      "title": "Command Palette",
+      "description": "Bảng lệnh tìm nhanh ghép Command trong Dialog, mở/đóng bằng phím tắt Ctrl+K hoặc ⌘K.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button", "command", "dialog"],
+      "files": [
+        {
+          "path": "command-palette/command-palette.tsx",
+          "type": "registry:block"
+        }
+      ]
     }
   ]
 }
