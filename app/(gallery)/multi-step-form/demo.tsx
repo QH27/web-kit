@@ -246,6 +246,7 @@ export function MultiStepFormInteractiveDemo() {
         </span>
         <ToggleGroup
           value={[mode]}
+          className="max-w-full flex-wrap"
           onValueChange={(next) => {
             const picked = next[0]
             if (
