@@ -28,16 +28,16 @@ Thư viện cho rich text, kanban, virtual list và crop ảnh đã được ch�
 - [x] Chọn khoảng ngày có mẫu tuần/tháng/quý · `registry/ui/date-range-picker.tsx` · ghép lại · GĐ 3 · Popover + Calendar + ToggleGroup cho các mẫu; tính khoảng bằng `registry/lib/date-range.ts`
 - [ ] Upload có crop và progress · `registry/ui/image-upload.tsx` · ghép lại · GĐ 5 · crop bằng react-easy-crop; chờ nest-kit chốt contract upload; progress phải dùng `XMLHttpRequest` vì `fetch` không báo tiến độ upload
 - [ ] Rich text · `registry/ui/rich-text-editor.tsx` · ghép lại · GĐ 5 · Tiptap, style bằng token của shadcn
-- [ ] Form nhiều bước · `registry/blocks/multi-step-form/multi-step-form.tsx` · ghép lại · GĐ 3 · React Hook Form + Zod 4 + Field/FieldGroup; mỗi bước một schema, chỉ validate bước đang mở
+- [x] Form nhiều bước · `registry/blocks/multi-step-form/multi-step-form.tsx` · ghép lại · GĐ 3 · React Hook Form + Zod 4 + Field/FieldGroup; mỗi bước một schema, chỉ validate bước đang mở
 
 ## Dữ liệu
 
-- [ ] DataTable · `registry/blocks/data-table/data-table.tsx` · ghép lại · GĐ 3 · theo hướng dẫn Data Table của shadcn, viết cho TanStack Table v9 (`useTable`, `tableFeatures`); phân trang server theo dạng offset của contract
-  - [ ] Sort · `registry/blocks/data-table/data-table-column-header.tsx` · ghép lại · GĐ 3 · `manualSorting`, gửi `?sort=-createdAt,name`
-  - [ ] Filter · `registry/blocks/data-table/data-table-toolbar.tsx` · ghép lại · GĐ 3 · `manualFiltering`, mỗi bộ lọc một query param
-  - [ ] Phân trang server · `registry/blocks/data-table/data-table-pagination.tsx` · ghép lại · GĐ 3 · `manualPagination` + `rowCount` lấy từ `total`; `pageSize` tối đa 100
-  - [ ] Chọn nhiều · `registry/blocks/data-table/data-table.tsx` · ghép lại · GĐ 3 · `rowSelectionFeature`, `getRowId` trả `id` dạng string
-  - [ ] Ẩn cột · `registry/blocks/data-table/data-table-view-options.tsx` · ghép lại · GĐ 3 · `columnVisibilityFeature` + DropdownMenu
+- [x] DataTable · `registry/blocks/data-table/data-table.tsx` · ghép lại · GĐ 3 · theo hướng dẫn Data Table của shadcn, viết cho TanStack Table v9 (`useTable`, `tableFeatures`); phân trang server theo dạng offset của contract
+  - [x] Sort · `registry/blocks/data-table/data-table-column-header.tsx` · ghép lại · GĐ 3 · `manualSorting`, gửi `?sort=-createdAt,name`
+  - [x] Filter · `registry/blocks/data-table/data-table-toolbar.tsx` · ghép lại · GĐ 3 · `manualFiltering`, mỗi bộ lọc một query param
+  - [x] Phân trang server · `registry/blocks/data-table/data-table-pagination.tsx` · ghép lại · GĐ 3 · `manualPagination` + `rowCount` lấy từ `total`; `pageSize` tối đa 100
+  - [x] Chọn nhiều · `registry/blocks/data-table/data-table.tsx` · ghép lại · GĐ 3 · `rowSelectionFeature`, `getRowId` trả `id` dạng string
+  - [x] Ẩn cột · `registry/blocks/data-table/data-table-view-options.tsx` · ghép lại · GĐ 3 · `columnVisibilityFeature` + DropdownMenu
   - [x] Export CSV · `registry/lib/csv.ts` · tự viết · GĐ 3 · TanStack Table không có sẵn export; hàm thuần, escape dấu phẩy, ngoặc kép, xuống dòng; thêm BOM UTF-8 để Excel đọc đúng tiếng Việt
 - [ ] Infinite list · `registry/blocks/infinite-list/infinite-list.tsx` · ghép lại · GĐ 5 · `useInfiniteQuery` + cursor theo contract (`nextCursor` là `null` thì dừng)
 - [ ] Virtual list · `registry/blocks/virtual-list/virtual-list.tsx` · ghép lại · GĐ 5 · TanStack Virtual v3

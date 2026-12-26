@@ -151,7 +151,7 @@ Không có.
 - `app-header` với đường dẫn 5 tầng trong khung rộng 414 px vẫn đẩy mất tên trang đang xem. App có đường dẫn sâu thì rút gọn trước khi truyền vào.
 - URL mã hoá sai như `/api/v1/%zz` trả 400 ở `next dev` và 500 ở `next start`. Lỗi đến từ Next.js, trước khi tới code của repo.
 
-# Tiến độ giai đoạn 3 (Milestone 0 & Milestone 1)
+# Tiến độ giai đoạn 3 (Milestone 0 → Milestone 3)
 
 Chủ repo đã duyệt kế hoạch milestone ([docs/MILESTONES.md](docs/MILESTONES.md)) và thiết lập lịch chạy tự động trên nhánh `feat/milestones` ngày 2026-12-25.
 
@@ -163,8 +163,11 @@ Chủ repo đã duyệt kế hoạch milestone ([docs/MILESTONES.md](docs/MILEST
 - DONE · M1 Gate (2026-12-25) · `npm test` (15 file, 96 test pass), `npm run typecheck` (exit 0), `npm run lint` (exit 0), `npm run build` (24/24 static routes, exit 0), `npx shadcn@latest registry validate ./registry.json` (6 file, 10 món hợp lệ), `graphify extract . --code-only` (589 nodes, 1374 edges).
 - DONE · M2 · Cài 7 primitive shadcn Base UI (`input-group`, `badge`, `combobox`, `popover`, `calendar`, `toggle-group`, `alert-dialog`). Xây theo TDD 7 component `registry/ui/` (`password-input`, `currency-input`, `phone-input-vn`, `tag-input`, `async-combobox`, `date-range-picker`, `confirm-dialog`), khai báo `registry/ui/registry.json`, kèm 8 trang gallery (gồm mẫu `button-loading`). Đã sửa ca biên `ConfirmDialogProvider` giải quyết hàng đợi idempotent khi huỷ hộp thoại đầu trong lúc có 2 lời gọi xếp hàng.
 - DONE · M2 Gate (2026-12-25) · `npm test` (22 file, 114 test pass), `npm run typecheck` (exit 0), `npm run lint` (exit 0), `npm run build` (32/32 static routes, exit 0), `npx shadcn@latest registry validate ./registry.json` (6 file, 17 món hợp lệ).
+- DONE · M3 · Cài 3 primitive shadcn Base UI (`table`, `checkbox`, `select`) và `@tanstack/react-table` v9 (`9.3.8`). Xây theo TDD 2 block hoàn tất GĐ 3: `registry/blocks/multi-step-form/` (mỗi bước một schema Zod 4, giữ giá trị khi quay lại, ánh xạ `400 validation_failed` `fieldErrors` và tự lùi về bước chứa field lỗi, dùng `form.subscribe` tương thích React Compiler) và `registry/blocks/data-table/` (5 file dùng `useTable` + `tableFeatures`: `manualSorting` với `?sort=-createdAt,name` và multi-sort Shift+Click, `manualFiltering`, `manualPagination` giới hạn `pageSize ≤ 100`, `rowSelectionFeature` với `getRowId` dạng string, `columnVisibilityFeature` + Base UI DropdownMenu, xuất CSV UTF-8 BOM qua `registry/lib/csv.ts`, skeleton/empty/error states). Khai báo `registry/blocks/registry.json` và tạo 2 trang gallery `/multi-step-form` và `/data-table` (bọc `<Suspense>` với dữ liệu mock cục bộ khớp `docs/API_CONTRACT.md`).
+- DONE · M3 Gate (2026-12-26) · `npm test` (24 file, 127 test pass, 0 failed), `npm run typecheck` (exit 0), `npm run lint` (exit 0, 0 warnings), `npm run build` (34/34 static routes, exit 0), `npx shadcn@latest registry validate ./registry.json` (6 file, 19 món hợp lệ), `graphify extract . --code-only` (911 nodes, 2423 edges, 45 communities).
 
 ## Tiếp theo
 
-- **Milestone 3 (GĐ 3C — tier `pro` / effort cao):** 2 block lớn hoàn tất GĐ 3 (`multi-step-form` + `data-table` với `@tanstack/react-table` v9).
+- **Milestone 4 (GĐ 4 — tier `pro` / effort cao):** Cài `motion` 15.x + `<MotionConfig reducedMotion="user">` + 9 món Animation (`motion-tokens`, `reveal`, `count-up`, `animated-tabs`, `text-reveal`, `collapse`, `marquee`, `page-transition`, `shared-element`).
+
 

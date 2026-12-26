@@ -27,6 +27,58 @@
       "files": [
         { "path": "app-shell/app-header.tsx", "type": "registry:block" }
       ]
+    },
+    {
+      "name": "multi-step-form",
+      "type": "registry:block",
+      "title": "Multi-Step Form",
+      "description": "Form nhiều bước dùng React Hook Form, Zod 4 và FieldGroup; chỉ validate bước đang mở và tự ánh xạ fieldErrors từ lỗi 400 validation_failed.",
+      "dependencies": ["lucide-react", "react-hook-form", "zod"],
+      "registryDependencies": ["alert", "button", "field", "spinner"],
+      "files": [
+        {
+          "path": "multi-step-form/multi-step-form.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:block",
+      "title": "Data Table",
+      "description": "Bảng dữ liệu quản trị dùng TanStack Table v9: sort, filter, phân trang server theo offset (tối đa 100 dòng), chọn nhiều theo ID string, ẩn cột và xuất CSV.",
+      "dependencies": ["@tanstack/react-table", "lucide-react"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "dropdown-menu",
+        "empty",
+        "input",
+        "select",
+        "skeleton",
+        "table",
+        "QH27/web-kit/csv",
+        "QH27/web-kit/error-state"
+      ],
+      "files": [
+        { "path": "data-table/data-table.tsx", "type": "registry:block" },
+        {
+          "path": "data-table/data-table-column-header.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "data-table/data-table-toolbar.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "data-table/data-table-pagination.tsx",
+          "type": "registry:block"
+        },
+        {
+          "path": "data-table/data-table-view-options.tsx",
+          "type": "registry:block"
+        }
+      ]
     }
   ]
 }
